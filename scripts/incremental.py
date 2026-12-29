@@ -38,8 +38,13 @@ def snapshot():
 
 def stage(data, release, outdir, mode):
     if outdir.exists(): shutil.rmtree(outdir)
-    return run([sys.executable, str(ROOT / "scripts" / "prepare.py"), "--data", str(data),
-                "--release", release, "--mode", mode, "--out", str(outdir), "--staging"])
+    prep = ROOT / "bin" / "f1dbprep"
+    if prep.exists() and os.access(prep, os.X_OK):
+        cmd = [str(prep), "--data", str(data), "--release", release, "--mode", mode, "--out", str(outdir), "--staging"]
+    else:
+        cmd = [sys.executable, str(ROOT / "scripts" / "prepare.py"), "--data", str(data),
+               "--release", release, "--mode", mode, "--out", str(outdir), "--staging"]
+    return run(cmd)
 
 
 def apply_staging(stage_dir):
@@ -75,15 +80,8 @@ def sync_tracking(stage_dir):
     for name in sorted(set(new_map) - set(old_map)):
         t = new_map[name]
         ops.append({"op": "add", "name": name, "title": t.get("title", name), "template": t.get("template")})
-        rel = "index.html" if name == "/" else name.rstrip("/") + "/index.html"
-        cp = ROOT / "content" / rel
-        cp.parent.mkdir(parents=True, exist_ok=True)
-        cp.write_text("<!-- Page shell only: all structured content is rendered from the prepared context. -->\n")
     for name in sorted(set(old_map) - set(new_map)):
         ops.append({"op": "remove", "name": name})
-        rel = "index.html" if name == "/" else name.rstrip("/") + "/index.html"
-        cp = ROOT / "content" / rel
-        if cp.exists(): cp.unlink()
     changed = [n for n in old_map if n in new_map and (old_map[n].get("template") != new_map[n].get("template") or old_map[n].get("title") != new_map[n].get("title"))]
     for n in changed:
         ops.append({"op": "add", "name": n, "title": new_map[n].get("title", n), "template": new_map[n].get("template")})
@@ -116,13 +114,6 @@ def clean_reference(data, release, mode, workdir):
         else:
             shutil.copytree(src, workdir / item)
     prep = stage(data, release, workdir / "generated", mode)
-    tracked = json.loads((workdir / "generated" / "tracked.json").read_text())["tracked"]
-    for t in tracked:
-        name = t["name"]
-        rel = "index.html" if name == "/" else name.rstrip("/") + "/index.html"
-        cp = workdir / "content" / rel
-        cp.parent.mkdir(parents=True, exist_ok=True)
-        cp.write_text("<!-- Page shell only: all structured content is rendered from the prepared context. -->\n")
     build = run([NIFT, "build", "--all"], cwd=workdir)
     search = run([sys.executable, str(workdir / "scripts" / "build_search.py")], cwd=workdir)
     sitemap = run([sys.executable, str(workdir / "scripts" / "build_sitemaps.py")], cwd=workdir)

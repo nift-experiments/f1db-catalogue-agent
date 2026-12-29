@@ -5,7 +5,7 @@
   <div class="wrap header-inner">
     <a class="brand" href="/"><b>F1DB</b><span>Historical Catalogue</span></a>
     <nav class="main-nav" aria-label="Primary">
-      @for(n : site.nav){<a href="$[n.url]"@if(d.path.starts_with(n.url)){ class="active" aria-current="page"}>$[html_escape(n.label)]</a>}
+      @for(n : site.nav){<a href="$[n.url]"@if(d.active_nav == n.url){ class="active" aria-current="page"}>$[html_escape(n.label)]</a>}
     </nav>
     <form class="nav-search" action="/search/" method="get" role="search">
       <label for="nav-q" class="skip">Search</label>

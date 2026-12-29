@@ -17,9 +17,13 @@ See `MIGRATION.md`, `investigation/BASELINE.md`, `investigation/STATUS.md`, `inv
 
 ```sh
 # Nift v4.24.0 is required; set NIFT_BIN if it is not on PATH.
-bash scripts/build.sh          # or the commands documented in HANDOVER.md
+go version                     # Go 1.22+ to build the pinned preparation tool
+bash scripts/build_prep.sh     # builds bin/f1dbprep from tools/f1dbprep
+F1DB_JSON=/path/to/f1db.json python3 scripts/build.py --cold --data "$F1DB_JSON"
 python3 scripts/verify.py      # correctness checks
 ```
+
+Round two uses the compiled Go preparation stage (`tools/f1dbprep`, pinned by `go.mod`/`go.sum`), generated page contexts, `optional-content: true`, and Nift's `vm-strict` template engine. The Python preparation script remains as a reference/fallback.
 
 Measurement boundaries, raw evidence and benchmark results are recorded in `docs/` and in the operation campaign workspace. Do not compare a Nift publication stage against a dynamic Next.js/Sphinx serving stage without noting the difference.
 

@@ -5,7 +5,7 @@ import argparse, json, os, re, shutil, subprocess, sys, tempfile, time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-MODE_DEFAULT = "agent"
+MODE_DEFAULT = "faithful"
 
 
 def parse_time_file(path):
@@ -54,6 +54,10 @@ def clean_project():
               "engines", "engine-manufacturers", "tyre-manufacturers", "records", "search"):
         p = ROOT / "public" / d
         if p.exists(): shutil.rmtree(p)
+    gen = ROOT / "generated"
+    if gen.exists(): shutil.rmtree(gen)
+    cont = ROOT / "content"
+    if cont.exists(): shutil.rmtree(cont)
     for f in ("sitemap.xml", "robots.txt"):
         q = ROOT / "public" / f
         if q.exists(): q.unlink()
@@ -70,23 +74,35 @@ def main():
     ap.add_argument("--skip-search", action="store_true")
     ap.add_argument("--skip-sitemaps", action="store_true")
     ap.add_argument("--nift", default=os.environ.get("NIFT_BIN", "nift"))
+    ap.add_argument("--prep-bin", default=os.environ.get("F1DB_PREP_BIN", "bin/f1dbprep"))
     a = ap.parse_args()
     t0 = time.perf_counter()
     stages = {}
     if a.clean_output:
         clean_project()
         stages["clean"] = {"seconds": 0.0}
+    prep = ROOT / a.prep_bin
     if not a.skip_prepare:
-        cmd = [sys.executable, str(ROOT / "scripts" / "prepare.py"), "--mode", a.mode, "--release", a.release]
-        if a.data: cmd += ["--data", a.data]
+        if prep.exists() and os.access(prep, os.X_OK):
+            cmd = [str(prep), "--mode", a.mode, "--release", a.release]
+            if a.data: cmd += ["--data", a.data]
+        else:
+            cmd = [sys.executable, str(ROOT / "scripts" / "prepare.py"), "--mode", a.mode, "--release", a.release]
+            if a.data: cmd += ["--data", a.data]
         stages["prepare"] = run(cmd, "prepare")
     cmd = [a.nift, "build", "--all" if a.cold else ""]
     cmd = [x for x in cmd if x]
     stages["nift"] = run(cmd, "nift")
-    if not a.skip_search:
+    prep_used = (not a.skip_prepare) and prep.exists() and os.access(prep, os.X_OK)
+    prep_emitted_extras = prep_used and (ROOT / "public" / "search" / "index.json").exists() and (ROOT / "public" / "sitemap.xml").exists()
+    if not a.skip_search and not prep_emitted_extras:
         stages["search"] = run([sys.executable, str(ROOT / "scripts" / "build_search.py")], "search")
-    if not a.skip_sitemaps:
+    elif prep_emitted_extras:
+        stages["search"] = {"seconds": 0.0, "embedded_in": "prepare"}
+    if not a.skip_sitemaps and not prep_emitted_extras:
         stages["sitemaps"] = run([sys.executable, str(ROOT / "scripts" / "build_sitemaps.py")], "sitemaps")
+    elif prep_emitted_extras:
+        stages["sitemaps"] = {"seconds": 0.0, "embedded_in": "prepare"}
     total = round(time.perf_counter() - t0, 3)
     rep = {"mode": a.mode, "release": a.release, "seconds": total,
            "stages": {k: v.get("seconds") for k, v in stages.items()},

@@ -329,3 +329,5 @@ Prefer documented Nift behaviour and the existing project structure over guessin
 - Do not compare dynamic server-rendered upstream routes with pre-generated Nift routes without qualification.
 - Final benchmark summary: Experiment C agent: 3,090 routes; complete cold 6.21 s; Nift full render 3.31 s; output 47.2 MB vs 59.9 MB faithful; incremental race-weekend Nift 0.35 s; exact restoration; report https://lab.nift.dev/sites/f1db/.
 - Infrastructure: single shared Linode g8-dedicated-16-4 3.765 h, estimated $0.79 total; instance deleted and no campaign resources remain. Raw evidence: benchmarks/ and verification/.
+
+- Round two (Operation 1.80): compiled Go preparation tool `tools/f1dbprep` and Nift `template-engine: vm-strict` with `optional-content: true`; complete cold publication **1.782 s median**, Nift full render **0.800 s**, complete no-change **78 ms**, race-weekend incremental **1.096 s** with exact restoration and clean equality; negative controls 5/5; evidence in `benchmarks/r2-*` and `docs/BENCHMARKS.md`.

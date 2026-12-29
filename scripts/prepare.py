@@ -27,7 +27,7 @@ TEMPLATES = {
 
 
 def esc_jsonld(obj):
-    return json.dumps(obj, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    return json.dumps(obj, ensure_ascii=False, sort_keys=True, separators=(",", ":")).replace("<", "\\u003c")
 
 
 def ctx_file(name):
@@ -286,7 +286,7 @@ def build(data, release, mode):
                              "chassis": [c.get("chassisId") for c in con.get("chassis") or []],
                              "engines": [e.get("engineId") for e in con.get("engines") or []],
                              "drivers": [{"driver": dname(d["driverId"]), "driver_id": d["driverId"], "rounds": d.get("roundsText")} for d in con.get("drivers") or []]})
-            entrants.append({"entrant": ent.get("id"), "country": country_name(ent.get("countryId")), "constructors": cons})
+            entrants.append({"entrant": ent.get("entrantId") or ent.get("id"), "country": country_name(ent.get("countryId")), "constructors": cons})
         calendar = [race_summaries[r["id"]] for r in races_by_year[y]]
         pages.append(page("season", f"seasons/{y}/", f"{y} Formula One season",
             f"{y} Formula One season: calendar, standings, entrants and results.", {
@@ -651,6 +651,11 @@ def build(data, release, mode):
             entries.append({"kind": "tyre_manufacturer", "title": d["manufacturer"]["name"], "subtitle": "Tyre manufacturer", "url": f"/tyre-manufacturers/{d['manufacturer']['id']}/", "keywords": d["manufacturer"]["id"]})
     entries.sort(key=lambda e: (e["kind"], e["title"]))
 
+    nav_urls = ["/seasons/", "/drivers/", "/constructors/", "/circuits/", "/grands-prix/", "/races/", "/records/", "/search/"]
+    for _name, _d in pages:
+        _p = _d.get("path", "")
+        _d["active_nav"] = next((u for u in nav_urls if _p.startswith(u)), "")
+
     site = {"name": "F1DB Historical Catalogue",
             "tagline": "Every season, driver, constructor, circuit and race from the authentic F1DB dataset.",
             "dataset_license": "CC BY 4.0", "dataset_source": "https://github.com/f1db/f1db",
@@ -664,7 +669,7 @@ def build(data, release, mode):
 
 
 def compact(kind, d):
-    base = {k: d[k] for k in ("kind", "title", "description", "path", "breadcrumbs") if k in d}
+    base = {k: d[k] for k in ("kind", "title", "description", "path", "breadcrumbs", "active_nav") if k in d}
     base["jsonld"] = d.get("jsonld", "")
     if kind == "home":
         base.update({"release": d.get("release", ""), "c": d["counts"], "y0": d["years"][0], "y1": d["years"][1], "latest": d["latest"],
@@ -740,12 +745,6 @@ def main():
         new_ctx.add(cname)
         if write_if_changed(ctx_dir / cname, json.dumps(d, ensure_ascii=False, separators=(",", ":"))):
             changed["ctx"] += 1
-        rel = "index.html" if name == "/" else name.rstrip("/") + "/index.html"
-        if not a.staging:
-            cp = content_dir / rel
-            new_content.add(cp)
-            if write_if_changed(cp, "<!-- Page shell only: all structured content is rendered from the prepared context. -->\n"):
-                changed["content"] += 1
         tmpl = "templates/page.html" if a.mode == "agent" else d["template"]
         tracked.append({"name": name, "title": d.get("title") or name, "template": tmpl})
     # remove stale contexts/content pages (full prepare only)
@@ -753,16 +752,6 @@ def main():
         for old in list(ctx_dir.glob("*.json")):
             if old.name not in new_ctx:
                 old.unlink()
-        if content_dir.exists():
-            for old in list(content_dir.rglob("index.html")):
-                if old not in new_content:
-                    old.unlink()
-                    try:
-                        parent = old.parent
-                        while parent != content_dir and parent.exists() and not any(parent.iterdir()):
-                            parent.rmdir(); parent = parent.parent
-                    except OSError:
-                        pass
     meta = {
         "site.json": json.dumps(site, ensure_ascii=False, separators=(",", ":")),
         "search-entries.json": json.dumps(entries, ensure_ascii=False, separators=(",", ":")),

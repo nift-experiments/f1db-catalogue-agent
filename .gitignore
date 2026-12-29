@@ -22,3 +22,5 @@ public/robots.txt
 .nift/identity-stage1/
 __pycache__/
 *.pyc
+bin/
+tools/f1dbprep/vendor/

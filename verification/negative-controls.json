@@ -1,0 +1,58 @@
+{
+  "ok": true,
+  "scenarios": [
+    {
+      "name": "missing page output",
+      "detected": true,
+      "issues": [
+        "missing output pages: 1",
+        "broken internal links: 1 targets",
+        "spot check failed: driver_page_max"
+      ],
+      "restored_exactly": true,
+      "baseline_ok_after": true,
+      "ok": true
+    },
+    {
+      "name": "broken internal link",
+      "detected": true,
+      "issues": [
+        "broken internal links: 1 targets"
+      ],
+      "restored_exactly": true,
+      "baseline_ok_after": true,
+      "ok": true
+    },
+    {
+      "name": "search index count mismatch",
+      "detected": true,
+      "issues": [
+        "search index entry mismatch 2999 != 3000"
+      ],
+      "restored_exactly": true,
+      "baseline_ok_after": true,
+      "ok": true
+    },
+    {
+      "name": "sitemap URL count mismatch",
+      "detected": true,
+      "issues": [
+        "sitemap URL count mismatch 3089 != 3090"
+      ],
+      "restored_exactly": true,
+      "baseline_ok_after": true,
+      "ok": true
+    },
+    {
+      "name": "content spot-check mismatch",
+      "detected": true,
+      "issues": [
+        "spot check failed: driver_page_max"
+      ],
+      "restored_exactly": true,
+      "baseline_ok_after": true,
+      "ok": true
+    }
+  ],
+  "failures": []
+}
