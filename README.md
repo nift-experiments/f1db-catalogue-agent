@@ -1,0 +1,28 @@
+# F1DB Historical Catalogue — agent-optimised
+
+Independent Nift Labs experimental migration. **Unofficial and unaffiliated** with f1db/f1db; do not imply affiliation or endorsement.
+
+- Variant: **agent-optimised**
+- Upstream: [f1db/f1db](https://github.com/f1db/f1db) at `1d456ade96225c8b2a104e5c026169a2ffbee0a2`
+- Nift: **v4.24.0** (SHA-256 `43f8c7767b05923360f1ea9abf7c6754eb75179188ad608fa379af79aa637b92`)
+- Licence: AGPL-3.0-or-later (code), CC BY 4.0 (data)
+
+Original historical Formula One catalogue with compact normalised per-page records, a single shared template, lean asset publication and granular per-page contexts.
+
+## Architecture
+
+See `MIGRATION.md`, `investigation/BASELINE.md`, `investigation/STATUS.md`, `investigation/KNOWN-DIVERGENCES.md` and `HANDOVER.md`. Read `AGENTS.md` before editing. This repository was initialised with `nift init --migration`.
+
+## Reproduction
+
+```sh
+# Nift v4.24.0 is required; set NIFT_BIN if it is not on PATH.
+bash scripts/build.sh          # or the commands documented in HANDOVER.md
+python3 scripts/verify.py      # correctness checks
+```
+
+Measurement boundaries, raw evidence and benchmark results are recorded in `docs/` and in the operation campaign workspace. Do not compare a Nift publication stage against a dynamic Next.js/Sphinx serving stage without noting the difference.
+
+## Attribution
+
+See `ATTRIBUTION.md`. Upstream licence texts are retained in this repository.

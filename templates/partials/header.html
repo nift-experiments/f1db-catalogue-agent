@@ -1,0 +1,16 @@
+<a class="skip" href="#main">Skip to content</a>
+<div class="chevron" aria-hidden="true"></div>
+<div class="unofficial">Independent Nift Labs experiment · Original catalogue implementation using the authentic F1DB dataset (CC BY 4.0) · Not affiliated with Formula 1 or the F1DB maintainers</div>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/"><b>F1DB</b><span>Historical Catalogue</span></a>
+    <nav class="main-nav" aria-label="Primary">
+      @for(n : site.nav){<a href="$[n.url]"@if(d.path.starts_with(n.url)){ class="active" aria-current="page"}>$[html_escape(n.label)]</a>}
+    </nav>
+    <form class="nav-search" action="/search/" method="get" role="search">
+      <label for="nav-q" class="skip">Search</label>
+      <input id="nav-q" name="q" type="search" placeholder="Search…" autocomplete="off">
+      <button type="submit">Go</button>
+    </form>
+  </div>
+</header>

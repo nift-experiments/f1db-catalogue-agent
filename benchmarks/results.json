@@ -1,0 +1,1111 @@
+{
+  "experiment": "f1db-catalogue",
+  "host": "Linode g8-dedicated-16-4 4 vCPU 16 GiB us-sea",
+  "nift": "4.24.0",
+  "dataset": {
+    "v2026.23.0": {
+      "sha256_tgz": "7022e151425230121c92fcedf0f5705b9bd1cfe8b93b0fa2a855e47145bef665",
+      "json_bytes": 85397843
+    },
+    "v2026.22.0": {
+      "sha256_tgz": "7a44d2686570fd6da6b386f1f464de178958a260bdcb49ccdef39f3410bd4662",
+      "json_bytes": 85321436
+    }
+  },
+  "faithful": {
+    "complete_cold": {
+      "ok": true,
+      "wall_total_s": 6.631,
+      "peak_tree_rss_mib": 391.97,
+      "peak_max_rss_mib": 390.27,
+      "stages": [
+        {
+          "stage": "prepare",
+          "cmd": "python3 scripts/prepare.py --data /data/f1db/v2026.23.0/f1db.json --mode faithful",
+          "rc": 0,
+          "wall_s": 2.6869,
+          "max_rss_mib": 390.27,
+          "tree_rss_mib": 391.97,
+          "stdout_tail": "{\n  \"mode\": \"faithful\",\n  \"release\": \"v2026.23.0\",\n  \"pages\": 3090,\n  \"entries\": 3000,\n  \"changed\": {\n    \"ctx\": 3090,\n    \"content\": 3090,\n    \"meta\": 4\n  },\n  \"counts\": {\n    \"seasons\": 77,\n    \"drivers\": 921,\n    \"constructors\": 187,\n    \"chassis\": 1153,\n    \"engine_manufacturers\": 78,\n    \"engines\": 424,\n    \"tyre_manufacturers\": 9,\n    \"entrants\": 830,\n    \"circuits\": 78,\n    \"grands_prix\": 54,\n    \"races\": 1172,\n    \"race_results\": 27797,\n    \"qualifying_results\": 27214,\n    \"sprint_results\": 612,\n    \"pit_stops\": 22867,\n    \"starting_grid_positions\": 26034,\n    \"fastest_laps\": 17343,\n    \"driver_standings_entries\": 1683,\n    \"constructor_standings_entries\": 721,\n    \"race_driver_standings_entries\": 21735,\n    \"race_constructor_standings_entries\": 10742,\n    \"countries\": 249,\n    \"continents\": 7\n  }\n}\n",
+          "stderr_tail": ""
+        },
+        {
+          "stage": "nift",
+          "cmd": "/root/bin/nift-4.24.0 build --all",
+          "rc": 0,
+          "wall_s": 3.8673,
+          "max_rss_mib": 23.67,
+          "tree_rss_mib": 25.53,
+          "stdout_tail": "\ud83d\udce6 3090 files built successfully\ntime taken: 3.850774 seconds\n",
+          "stderr_tail": ""
+        },
+        {
+          "stage": "search",
+          "cmd": "python3 scripts/build_search.py",
+          "rc": 0,
+          "wall_s": 0.0383,
+          "max_rss_mib": 14.65,
+          "tree_rss_mib": 14.96,
+          "stdout_tail": "{\"entries\": 3000, \"bytes\": 443106, \"changed\": true, \"seconds\": 0.0058}\n",
+          "stderr_tail": ""
+        },
+        {
+          "stage": "sitemaps",
+          "cmd": "python3 scripts/build_sitemaps.py",
+          "rc": 0,
+          "wall_s": 0.0385,
+          "max_rss_mib": 13.55,
+          "tree_rss_mib": 12.55,
+          "stdout_tail": "{\"urls_written\": 3090, \"sitemap_files\": 1, \"total_bytes\": 395278, \"changed\": true, \"seconds\": 0.0017}\n",
+          "stderr_tail": ""
+        }
+      ]
+    },
+    "nift_only_full_render": {
+      "repeats": 5,
+      "ok": true,
+      "wall_median_s": 3.7973,
+      "wall_min_s": 3.7814,
+      "wall_max_s": 3.8205,
+      "tree_rss_median_mib": 25.33,
+      "tree_rss_max_mib": 27.86,
+      "max_rss_median_mib": 23.5,
+      "samples": [
+        {
+          "wall_s": 3.7973,
+          "tree_rss_mib": 25.46,
+          "max_rss_mib": 23.64,
+          "rc": 0
+        },
+        {
+          "wall_s": 3.7814,
+          "tree_rss_mib": 25.33,
+          "max_rss_mib": 23.18,
+          "rc": 0
+        },
+        {
+          "wall_s": 3.8205,
+          "tree_rss_mib": 27.86,
+          "max_rss_mib": 26.08,
+          "rc": 0
+        },
+        {
+          "wall_s": 3.7974,
+          "tree_rss_mib": 25.31,
+          "max_rss_mib": 23.5,
+          "rc": 0
+        },
+        {
+          "wall_s": 3.7896,
+          "tree_rss_mib": 25.22,
+          "max_rss_mib": 23.3,
+          "rc": 0
+        }
+      ]
+    },
+    "warm_complete": {
+      "ok": true,
+      "wall_total_s": 6.3225,
+      "peak_tree_rss_mib": 392.0,
+      "peak_max_rss_mib": 390.39,
+      "stages": [
+        {
+          "stage": "prepare",
+          "cmd": "python3 scripts/prepare.py --data /data/f1db/v2026.23.0/f1db.json --mode faithful",
+          "rc": 0,
+          "wall_s": 2.361,
+          "max_rss_mib": 390.39,
+          "tree_rss_mib": 392.0,
+          "stdout_tail": "{\n  \"mode\": \"faithful\",\n  \"release\": \"v2026.23.0\",\n  \"pages\": 3090,\n  \"entries\": 3000,\n  \"changed\": {\n    \"ctx\": 0,\n    \"content\": 0,\n    \"meta\": 0\n  },\n  \"counts\": {\n    \"seasons\": 77,\n    \"drivers\": 921,\n    \"constructors\": 187,\n    \"chassis\": 1153,\n    \"engine_manufacturers\": 78,\n    \"engines\": 424,\n    \"tyre_manufacturers\": 9,\n    \"entrants\": 830,\n    \"circuits\": 78,\n    \"grands_prix\": 54,\n    \"races\": 1172,\n    \"race_results\": 27797,\n    \"qualifying_results\": 27214,\n    \"sprint_results\": 612,\n    \"pit_stops\": 22867,\n    \"starting_grid_positions\": 26034,\n    \"fastest_laps\": 17343,\n    \"driver_standings_entries\": 1683,\n    \"constructor_standings_entries\": 721,\n    \"race_driver_standings_entries\": 21735,\n    \"race_constructor_standings_entries\": 10742,\n    \"countries\": 249,\n    \"continents\": 7\n  }\n}\n",
+          "stderr_tail": ""
+        },
+        {
+          "stage": "nift",
+          "cmd": "/root/bin/nift-4.24.0 build --all",
+          "rc": 0,
+          "wall_s": 3.8826,
+          "max_rss_mib": 25.38,
+          "tree_rss_mib": 27.4,
+          "stdout_tail": "\ud83d\udce6 3090 files built successfully\ntime taken: 3.866033 seconds\n",
+          "stderr_tail": ""
+        },
+        {
+          "stage": "search",
+          "cmd": "python3 scripts/build_search.py",
+          "rc": 0,
+          "wall_s": 0.0403,
+          "max_rss_mib": 14.78,
+          "tree_rss_mib": 15.96,
+          "stdout_tail": "{\"entries\": 3000, \"bytes\": 443106, \"changed\": false, \"seconds\": 0.0061}\n",
+          "stderr_tail": ""
+        },
+        {
+          "stage": "sitemaps",
+          "cmd": "python3 scripts/build_sitemaps.py",
+          "rc": 0,
+          "wall_s": 0.0386,
+          "max_rss_mib": 13.8,
+          "tree_rss_mib": 12.48,
+          "stdout_tail": "{\"urls_written\": 3090, \"sitemap_files\": 1, \"total_bytes\": 395278, \"changed\": false, \"seconds\": 0.0017}\n",
+          "stderr_tail": ""
+        }
+      ]
+    },
+    "noop_nift": {
+      "repeats": 20,
+      "ok": true,
+      "wall_median_s": 0.0821,
+      "wall_min_s": 0.0724,
+      "wall_max_s": 0.0937,
+      "tree_rss_median_mib": 12.98,
+      "tree_rss_max_mib": 13.14,
+      "max_rss_median_mib": 11.13,
+      "samples": [
+        {
+          "wall_s": 0.0724,
+          "tree_rss_mib": 13.07,
+          "max_rss_mib": 11.12,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0847,
+          "tree_rss_mib": 13.02,
+          "max_rss_mib": 11.01,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0819,
+          "tree_rss_mib": 13.06,
+          "max_rss_mib": 11.25,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0814,
+          "tree_rss_mib": 13.0,
+          "max_rss_mib": 11.12,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0937,
+          "tree_rss_mib": 12.92,
+          "max_rss_mib": 11.13,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0821,
+          "tree_rss_mib": 12.96,
+          "max_rss_mib": 11.13,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0806,
+          "tree_rss_mib": 13.03,
+          "max_rss_mib": 11.25,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0824,
+          "tree_rss_mib": 13.14,
+          "max_rss_mib": 11.25,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0821,
+          "tree_rss_mib": 13.09,
+          "max_rss_mib": 11.25,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.082,
+          "tree_rss_mib": 12.92,
+          "max_rss_mib": 11.0,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.083,
+          "tree_rss_mib": 12.94,
+          "max_rss_mib": 11.13,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0813,
+          "tree_rss_mib": 13.03,
+          "max_rss_mib": 11.13,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0769,
+          "tree_rss_mib": 12.95,
+          "max_rss_mib": 11.13,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.083,
+          "tree_rss_mib": 12.98,
+          "max_rss_mib": 11.13,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0911,
+          "tree_rss_mib": 12.88,
+          "max_rss_mib": 11.0,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.084,
+          "tree_rss_mib": 12.98,
+          "max_rss_mib": 11.12,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0796,
+          "tree_rss_mib": 12.9,
+          "max_rss_mib": 11.0,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0808,
+          "tree_rss_mib": 12.91,
+          "max_rss_mib": 11.12,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0839,
+          "tree_rss_mib": 12.94,
+          "max_rss_mib": 11.13,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0835,
+          "tree_rss_mib": 12.98,
+          "max_rss_mib": 11.0,
+          "rc": 0
+        }
+      ],
+      "last": {
+        "cmd": "/root/bin/nift-4.24.0 build",
+        "rc": 0,
+        "wall_s": 0.0835,
+        "max_rss_mib": 11.0,
+        "tree_rss_mib": 12.98,
+        "stdout_tail": "\u2713 3090 tracked files are up to date\ntime taken: 0.071571 seconds\n",
+        "stderr_tail": ""
+      }
+    },
+    "prepare_noop": {
+      "wall_median_s": 2.3891,
+      "tree_rss_median_mib": 392.0,
+      "repeats": 3,
+      "ok": true
+    },
+    "noop_complete": {
+      "ok": true,
+      "wall_total_s": 6.7975,
+      "peak_tree_rss_mib": 392.0,
+      "peak_max_rss_mib": 390.26,
+      "stages": [
+        {
+          "stage": "prepare",
+          "cmd": "python3 scripts/prepare.py --data /data/f1db/v2026.23.0/f1db.json --mode faithful",
+          "rc": 0,
+          "wall_s": 2.8193,
+          "max_rss_mib": 390.26,
+          "tree_rss_mib": 392.0,
+          "stdout_tail": "{\n  \"mode\": \"faithful\",\n  \"release\": \"v2026.23.0\",\n  \"pages\": 3090,\n  \"entries\": 3000,\n  \"changed\": {\n    \"ctx\": 0,\n    \"content\": 0,\n    \"meta\": 0\n  },\n  \"counts\": {\n    \"seasons\": 77,\n    \"drivers\": 921,\n    \"constructors\": 187,\n    \"chassis\": 1153,\n    \"engine_manufacturers\": 78,\n    \"engines\": 424,\n    \"tyre_manufacturers\": 9,\n    \"entrants\": 830,\n    \"circuits\": 78,\n    \"grands_prix\": 54,\n    \"races\": 1172,\n    \"race_results\": 27797,\n    \"qualifying_results\": 27214,\n    \"sprint_results\": 612,\n    \"pit_stops\": 22867,\n    \"starting_grid_positions\": 26034,\n    \"fastest_laps\": 17343,\n    \"driver_standings_entries\": 1683,\n    \"constructor_standings_entries\": 721,\n    \"race_driver_standings_entries\": 21735,\n    \"race_constructor_standings_entries\": 10742,\n    \"countries\": 249,\n    \"continents\": 7\n  }\n}\n",
+          "stderr_tail": ""
+        },
+        {
+          "stage": "nift",
+          "cmd": "/root/bin/nift-4.24.0 build --all",
+          "rc": 0,
+          "wall_s": 3.8991,
+          "max_rss_mib": 23.04,
+          "tree_rss_mib": 25.02,
+          "stdout_tail": "\ud83d\udce6 3090 files built successfully\ntime taken: 3.889769 seconds\n",
+          "stderr_tail": ""
+        },
+        {
+          "stage": "search",
+          "cmd": "python3 scripts/build_search.py",
+          "rc": 0,
+          "wall_s": 0.0405,
+          "max_rss_mib": 14.78,
+          "tree_rss_mib": 15.96,
+          "stdout_tail": "{\"entries\": 3000, \"bytes\": 443106, \"changed\": false, \"seconds\": 0.0059}\n",
+          "stderr_tail": ""
+        },
+        {
+          "stage": "sitemaps",
+          "cmd": "python3 scripts/build_sitemaps.py",
+          "rc": 0,
+          "wall_s": 0.0386,
+          "max_rss_mib": 13.92,
+          "tree_rss_mib": 12.56,
+          "stdout_tail": "{\"urls_written\": 3090, \"sitemap_files\": 1, \"total_bytes\": 395278, \"changed\": false, \"seconds\": 0.0017}\n",
+          "stderr_tail": ""
+        }
+      ],
+      "note": "includes no-change prepare, Nift no-op, search and sitemap regeneration"
+    },
+    "content_edit": {
+      "cmd": "/root/bin/nift-4.24.0 build",
+      "rc": 0,
+      "wall_s": 0.0967,
+      "max_rss_mib": 11.81,
+      "tree_rss_mib": 13.64,
+      "stdout_tail": "built drivers/max-verstappen/\n    \u21b3 dependency changed: generated/ctx/drivers__max-verstappen__.json\n\ud83d\udce6 1 file rebuilt successfully\ntime taken: 0.085632 seconds\n",
+      "stderr_tail": ""
+    },
+    "content_edit_output_contains_marker": true,
+    "component_edit": {
+      "cmd": "/root/bin/nift-4.24.0 build",
+      "rc": 0,
+      "wall_s": 0.0826,
+      "max_rss_mib": 11.13,
+      "tree_rss_mib": 13.04,
+      "stdout_tail": "\u2713 3090 tracked files are up to date\ntime taken: 0.073886 seconds\n",
+      "stderr_tail": ""
+    },
+    "template_edit": {
+      "cmd": "/root/bin/nift-4.24.0 build",
+      "rc": 0,
+      "wall_s": 3.9279,
+      "max_rss_mib": 23.48,
+      "tree_rss_mib": 25.54,
+      "stdout_tail": "rebuild causes:\n  \u21b3 dependency changed: templates/partials/footer.html \u2192 3090 files\naffected files: /, seasons/, standings/, seasons/1950/, standings/1950/  +3085 more\n\ud83d\udce6 3090 files rebuilt successfully\ntime taken: 3.921413 seconds\n",
+      "stderr_tail": ""
+    },
+    "targeted": {
+      "repeats": 20,
+      "ok": true,
+      "wall_median_s": 0.0264,
+      "wall_min_s": 0.0255,
+      "wall_max_s": 0.0272,
+      "tree_rss_median_mib": 12.71,
+      "tree_rss_max_mib": 12.85,
+      "max_rss_median_mib": 10.88,
+      "samples": [
+        {
+          "wall_s": 0.0263,
+          "tree_rss_mib": 12.69,
+          "max_rss_mib": 10.75,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0263,
+          "tree_rss_mib": 12.67,
+          "max_rss_mib": 10.88,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0264,
+          "tree_rss_mib": 12.73,
+          "max_rss_mib": 11.0,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0265,
+          "tree_rss_mib": 12.7,
+          "max_rss_mib": 10.88,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0264,
+          "tree_rss_mib": 12.84,
+          "max_rss_mib": 11.0,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0264,
+          "tree_rss_mib": 12.62,
+          "max_rss_mib": 10.75,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0263,
+          "tree_rss_mib": 12.68,
+          "max_rss_mib": 10.87,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0262,
+          "tree_rss_mib": 12.77,
+          "max_rss_mib": 11.0,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0263,
+          "tree_rss_mib": 12.73,
+          "max_rss_mib": 11.0,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0255,
+          "tree_rss_mib": 12.8,
+          "max_rss_mib": 10.88,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.027,
+          "tree_rss_mib": 12.66,
+          "max_rss_mib": 10.88,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0263,
+          "tree_rss_mib": 12.71,
+          "max_rss_mib": 10.88,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0263,
+          "tree_rss_mib": 12.71,
+          "max_rss_mib": 10.88,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0262,
+          "tree_rss_mib": 12.85,
+          "max_rss_mib": 11.0,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0265,
+          "tree_rss_mib": 11.51,
+          "max_rss_mib": 10.88,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0272,
+          "tree_rss_mib": 12.72,
+          "max_rss_mib": 10.75,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0264,
+          "tree_rss_mib": 12.7,
+          "max_rss_mib": 10.88,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0264,
+          "tree_rss_mib": 12.7,
+          "max_rss_mib": 10.75,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0266,
+          "tree_rss_mib": 12.83,
+          "max_rss_mib": 11.0,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0265,
+          "tree_rss_mib": 12.6,
+          "max_rss_mib": 10.75,
+          "rc": 0
+        }
+      ],
+      "last": {
+        "cmd": "/root/bin/nift-4.24.0 build drivers/max-verstappen/",
+        "rc": 0,
+        "wall_s": 0.0265,
+        "max_rss_mib": 10.75,
+        "tree_rss_mib": 12.6,
+        "stdout_tail": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.015982 seconds\n",
+        "stderr_tail": ""
+      }
+    },
+    "add_page": {
+      "cmd": "/root/bin/nift-4.24.0 build",
+      "rc": 0,
+      "wall_s": 0.1198,
+      "max_rss_mib": 16.21,
+      "tree_rss_mib": 17.91,
+      "stdout_tail": "built bench-temp/\n    \u21b3 generated output is missing\n    \u21b3 page build metadata is missing\n\ud83d\udce6 1 file rebuilt successfully\ntime taken: 0.105645 seconds\n",
+      "stderr_tail": ""
+    },
+    "add_page_output_exists": true,
+    "remove_page": {
+      "cmd": "/root/bin/nift-4.24.0 rm bench-temp/",
+      "rc": 0,
+      "wall_s": 0.0402,
+      "max_rss_mib": 8.5,
+      "tree_rss_mib": 10.08,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    },
+    "remove_page_output_exists": false,
+    "batch_changes": {
+      "cmd": "/root/bin/nift-4.24.0 build",
+      "rc": 0,
+      "wall_s": 0.113,
+      "max_rss_mib": 14.29,
+      "tree_rss_mib": 16.07,
+      "stdout_tail": "rated/ctx/drivers__kimi-antonelli__.json \u2192 1 file\n  \u21b3 dependency changed: generated/ctx/drivers__lando-norris__.json \u2192 1 file\n  \u21b3 dependency changed: generated/ctx/drivers__lewis-hamilton__.json \u2192 1 file\n  \u21b3 dependency changed: generated/ctx/drivers__max-verstappen__.json \u2192 1 file\n  \u21b3 dependency changed: generated/ctx/drivers__michael-schumacher__.json \u2192 1 file\n  \u21b3 dependency changed: generated/ctx/drivers__nico-hulkenberg__.json \u2192 1 file\n  \u21b3 dependency changed: generated/ctx/drivers__oscar-piastri__.json \u2192 1 file\n  \u21b3 dependency changed: generated/ctx/drivers__pierre-gasly__.json \u2192 1 file\n  \u21b3 dependency changed: generated/ctx/drivers__romain-grosjean__.json \u2192 1 file\n  \u21b3 dependency changed: generated/ctx/drivers__sebastian-vettel__.json \u2192 1 file\n  \u21b3 dependency changed: generated/ctx/drivers__sergio-perez__.json \u2192 1 file\n  \u21b3 dependency changed: generated/ctx/drivers__valtteri-bottas__.json \u2192 1 file\n  \u21b3 dependency changed: generated/ctx/races__2026-23-abu-dhabi__.json \u2192 1 file\naffected files: drivers/ayrton-senna/, drivers/carlos-sainz-jr/, drivers/charles-leclerc/, drivers/daniel-ricciardo/, drivers/esteban-ocon/  +18 more\n\ud83d\udce6 23 files rebuilt successfully\ntime taken: 0.102684 seconds\n",
+      "stderr_tail": ""
+    },
+    "batch_changed_contexts": 24,
+    "output": {
+      "files": 3176,
+      "bytes": 59887765
+    },
+    "verify_run": {
+      "cmd": "python3 scripts/verify.py --out /opt/work/results/f1db-verify-faithful.json",
+      "rc": 0,
+      "wall_s": 0.9505,
+      "max_rss_mib": 29.18,
+      "tree_rss_mib": 30.29,
+      "stdout_tail": "{\n  \"ok\": true,\n  \"issues\": [],\n  \"routes\": 3090,\n  \"broken_link_targets\": 0,\n  \"seconds\": 0.909\n}\n",
+      "stderr_tail": ""
+    }
+  },
+  "agent": {
+    "complete_cold": {
+      "ok": true,
+      "wall_total_s": 6.2116,
+      "peak_tree_rss_mib": 391.99,
+      "peak_max_rss_mib": 390.28,
+      "stages": [
+        {
+          "stage": "prepare",
+          "cmd": "python3 scripts/prepare.py --data /data/f1db/v2026.23.0/f1db.json --mode agent",
+          "rc": 0,
+          "wall_s": 2.8291,
+          "max_rss_mib": 390.28,
+          "tree_rss_mib": 391.99,
+          "stdout_tail": "{\n  \"mode\": \"agent\",\n  \"release\": \"v2026.23.0\",\n  \"pages\": 3090,\n  \"entries\": 3000,\n  \"changed\": {\n    \"ctx\": 3090,\n    \"content\": 3090,\n    \"meta\": 4\n  },\n  \"counts\": {\n    \"seasons\": 77,\n    \"drivers\": 921,\n    \"constructors\": 187,\n    \"chassis\": 1153,\n    \"engine_manufacturers\": 78,\n    \"engines\": 424,\n    \"tyre_manufacturers\": 9,\n    \"entrants\": 830,\n    \"circuits\": 78,\n    \"grands_prix\": 54,\n    \"races\": 1172,\n    \"race_results\": 27797,\n    \"qualifying_results\": 27214,\n    \"sprint_results\": 612,\n    \"pit_stops\": 22867,\n    \"starting_grid_positions\": 26034,\n    \"fastest_laps\": 17343,\n    \"driver_standings_entries\": 1683,\n    \"constructor_standings_entries\": 721,\n    \"race_driver_standings_entries\": 21735,\n    \"race_constructor_standings_entries\": 10742,\n    \"countries\": 249,\n    \"continents\": 7\n  }\n}\n",
+          "stderr_tail": ""
+        },
+        {
+          "stage": "nift",
+          "cmd": "/root/bin/nift-4.24.0 build --all",
+          "rc": 0,
+          "wall_s": 3.3063,
+          "max_rss_mib": 23.6,
+          "tree_rss_mib": 25.65,
+          "stdout_tail": "\ud83d\udce6 3090 files built successfully\ntime taken: 3.294079 seconds\n",
+          "stderr_tail": ""
+        },
+        {
+          "stage": "search",
+          "cmd": "python3 scripts/build_search.py",
+          "rc": 0,
+          "wall_s": 0.0381,
+          "max_rss_mib": 14.78,
+          "tree_rss_mib": 15.96,
+          "stdout_tail": "{\"entries\": 3000, \"bytes\": 443106, \"changed\": true, \"seconds\": 0.0058}\n",
+          "stderr_tail": ""
+        },
+        {
+          "stage": "sitemaps",
+          "cmd": "python3 scripts/build_sitemaps.py",
+          "rc": 0,
+          "wall_s": 0.0381,
+          "max_rss_mib": 13.56,
+          "tree_rss_mib": 12.56,
+          "stdout_tail": "{\"urls_written\": 3090, \"sitemap_files\": 1, \"total_bytes\": 395278, \"changed\": true, \"seconds\": 0.0017}\n",
+          "stderr_tail": ""
+        }
+      ]
+    },
+    "nift_only_full_render": {
+      "repeats": 5,
+      "ok": true,
+      "wall_median_s": 3.3128,
+      "wall_min_s": 3.2946,
+      "wall_max_s": 3.314,
+      "tree_rss_median_mib": 28.36,
+      "tree_rss_max_mib": 29.07,
+      "max_rss_median_mib": 26.0,
+      "samples": [
+        {
+          "wall_s": 3.314,
+          "tree_rss_mib": 29.07,
+          "max_rss_mib": 27.0,
+          "rc": 0
+        },
+        {
+          "wall_s": 3.3055,
+          "tree_rss_mib": 28.36,
+          "max_rss_mib": 26.0,
+          "rc": 0
+        },
+        {
+          "wall_s": 3.2946,
+          "tree_rss_mib": 28.38,
+          "max_rss_mib": 26.2,
+          "rc": 0
+        },
+        {
+          "wall_s": 3.3138,
+          "tree_rss_mib": 25.73,
+          "max_rss_mib": 23.62,
+          "rc": 0
+        },
+        {
+          "wall_s": 3.3128,
+          "tree_rss_mib": 24.94,
+          "max_rss_mib": 22.87,
+          "rc": 0
+        }
+      ]
+    },
+    "warm_complete": {
+      "ok": true,
+      "wall_total_s": 6.0337,
+      "peak_tree_rss_mib": 392.0,
+      "peak_max_rss_mib": 390.39,
+      "stages": [
+        {
+          "stage": "prepare",
+          "cmd": "python3 scripts/prepare.py --data /data/f1db/v2026.23.0/f1db.json --mode agent",
+          "rc": 0,
+          "wall_s": 2.5615,
+          "max_rss_mib": 390.39,
+          "tree_rss_mib": 392.0,
+          "stdout_tail": "{\n  \"mode\": \"agent\",\n  \"release\": \"v2026.23.0\",\n  \"pages\": 3090,\n  \"entries\": 3000,\n  \"changed\": {\n    \"ctx\": 0,\n    \"content\": 0,\n    \"meta\": 0\n  },\n  \"counts\": {\n    \"seasons\": 77,\n    \"drivers\": 921,\n    \"constructors\": 187,\n    \"chassis\": 1153,\n    \"engine_manufacturers\": 78,\n    \"engines\": 424,\n    \"tyre_manufacturers\": 9,\n    \"entrants\": 830,\n    \"circuits\": 78,\n    \"grands_prix\": 54,\n    \"races\": 1172,\n    \"race_results\": 27797,\n    \"qualifying_results\": 27214,\n    \"sprint_results\": 612,\n    \"pit_stops\": 22867,\n    \"starting_grid_positions\": 26034,\n    \"fastest_laps\": 17343,\n    \"driver_standings_entries\": 1683,\n    \"constructor_standings_entries\": 721,\n    \"race_driver_standings_entries\": 21735,\n    \"race_constructor_standings_entries\": 10742,\n    \"countries\": 249,\n    \"continents\": 7\n  }\n}\n",
+          "stderr_tail": ""
+        },
+        {
+          "stage": "nift",
+          "cmd": "/root/bin/nift-4.24.0 build --all",
+          "rc": 0,
+          "wall_s": 3.392,
+          "max_rss_mib": 26.07,
+          "tree_rss_mib": 28.03,
+          "stdout_tail": "\ud83d\udce6 3090 files built successfully\ntime taken: 3.379594 seconds\n",
+          "stderr_tail": ""
+        },
+        {
+          "stage": "search",
+          "cmd": "python3 scripts/build_search.py",
+          "rc": 0,
+          "wall_s": 0.0403,
+          "max_rss_mib": 14.79,
+          "tree_rss_mib": 16.45,
+          "stdout_tail": "{\"entries\": 3000, \"bytes\": 443106, \"changed\": false, \"seconds\": 0.0067}\n",
+          "stderr_tail": ""
+        },
+        {
+          "stage": "sitemaps",
+          "cmd": "python3 scripts/build_sitemaps.py",
+          "rc": 0,
+          "wall_s": 0.0399,
+          "max_rss_mib": 13.8,
+          "tree_rss_mib": 12.53,
+          "stdout_tail": "{\"urls_written\": 3090, \"sitemap_files\": 1, \"total_bytes\": 395278, \"changed\": false, \"seconds\": 0.0017}\n",
+          "stderr_tail": ""
+        }
+      ]
+    },
+    "noop_nift": {
+      "repeats": 20,
+      "ok": true,
+      "wall_median_s": 0.084,
+      "wall_min_s": 0.0795,
+      "wall_max_s": 0.0962,
+      "tree_rss_median_mib": 12.98,
+      "tree_rss_max_mib": 13.1,
+      "max_rss_median_mib": 11.12,
+      "samples": [
+        {
+          "wall_s": 0.0962,
+          "tree_rss_mib": 13.0,
+          "max_rss_mib": 11.0,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.084,
+          "tree_rss_mib": 12.93,
+          "max_rss_mib": 11.0,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0822,
+          "tree_rss_mib": 12.97,
+          "max_rss_mib": 11.12,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0837,
+          "tree_rss_mib": 12.99,
+          "max_rss_mib": 11.25,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0852,
+          "tree_rss_mib": 12.97,
+          "max_rss_mib": 11.25,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0805,
+          "tree_rss_mib": 13.03,
+          "max_rss_mib": 11.25,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0844,
+          "tree_rss_mib": 12.9,
+          "max_rss_mib": 11.0,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.084,
+          "tree_rss_mib": 13.04,
+          "max_rss_mib": 11.12,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0815,
+          "tree_rss_mib": 13.02,
+          "max_rss_mib": 11.12,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0846,
+          "tree_rss_mib": 12.98,
+          "max_rss_mib": 11.12,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0828,
+          "tree_rss_mib": 12.88,
+          "max_rss_mib": 11.0,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0844,
+          "tree_rss_mib": 12.92,
+          "max_rss_mib": 11.0,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0841,
+          "tree_rss_mib": 12.98,
+          "max_rss_mib": 11.12,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0824,
+          "tree_rss_mib": 12.91,
+          "max_rss_mib": 11.0,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0795,
+          "tree_rss_mib": 12.81,
+          "max_rss_mib": 11.0,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.082,
+          "tree_rss_mib": 13.1,
+          "max_rss_mib": 11.25,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0826,
+          "tree_rss_mib": 13.03,
+          "max_rss_mib": 11.13,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.084,
+          "tree_rss_mib": 12.93,
+          "max_rss_mib": 11.12,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0954,
+          "tree_rss_mib": 13.04,
+          "max_rss_mib": 11.25,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0961,
+          "tree_rss_mib": 12.86,
+          "max_rss_mib": 11.0,
+          "rc": 0
+        }
+      ],
+      "last": {
+        "cmd": "/root/bin/nift-4.24.0 build",
+        "rc": 0,
+        "wall_s": 0.0961,
+        "max_rss_mib": 11.0,
+        "tree_rss_mib": 12.86,
+        "stdout_tail": "\u2713 3090 tracked files are up to date\ntime taken: 0.082007 seconds\n",
+        "stderr_tail": ""
+      }
+    },
+    "prepare_noop": {
+      "wall_median_s": 2.3995,
+      "tree_rss_median_mib": 392.0,
+      "repeats": 3,
+      "ok": true
+    },
+    "noop_complete": {
+      "ok": true,
+      "wall_total_s": 5.8537,
+      "peak_tree_rss_mib": 391.97,
+      "peak_max_rss_mib": 390.27,
+      "stages": [
+        {
+          "stage": "prepare",
+          "cmd": "python3 scripts/prepare.py --data /data/f1db/v2026.23.0/f1db.json --mode agent",
+          "rc": 0,
+          "wall_s": 2.3839,
+          "max_rss_mib": 390.27,
+          "tree_rss_mib": 391.97,
+          "stdout_tail": "{\n  \"mode\": \"agent\",\n  \"release\": \"v2026.23.0\",\n  \"pages\": 3090,\n  \"entries\": 3000,\n  \"changed\": {\n    \"ctx\": 0,\n    \"content\": 0,\n    \"meta\": 0\n  },\n  \"counts\": {\n    \"seasons\": 77,\n    \"drivers\": 921,\n    \"constructors\": 187,\n    \"chassis\": 1153,\n    \"engine_manufacturers\": 78,\n    \"engines\": 424,\n    \"tyre_manufacturers\": 9,\n    \"entrants\": 830,\n    \"circuits\": 78,\n    \"grands_prix\": 54,\n    \"races\": 1172,\n    \"race_results\": 27797,\n    \"qualifying_results\": 27214,\n    \"sprint_results\": 612,\n    \"pit_stops\": 22867,\n    \"starting_grid_positions\": 26034,\n    \"fastest_laps\": 17343,\n    \"driver_standings_entries\": 1683,\n    \"constructor_standings_entries\": 721,\n    \"race_driver_standings_entries\": 21735,\n    \"race_constructor_standings_entries\": 10742,\n    \"countries\": 249,\n    \"continents\": 7\n  }\n}\n",
+          "stderr_tail": ""
+        },
+        {
+          "stage": "nift",
+          "cmd": "/root/bin/nift-4.24.0 build --all",
+          "rc": 0,
+          "wall_s": 3.3935,
+          "max_rss_mib": 22.98,
+          "tree_rss_mib": 24.83,
+          "stdout_tail": "\ud83d\udce6 3090 files built successfully\ntime taken: 3.381034 seconds\n",
+          "stderr_tail": ""
+        },
+        {
+          "stage": "search",
+          "cmd": "python3 scripts/build_search.py",
+          "rc": 0,
+          "wall_s": 0.0381,
+          "max_rss_mib": 14.78,
+          "tree_rss_mib": 16.38,
+          "stdout_tail": "{\"entries\": 3000, \"bytes\": 443106, \"changed\": false, \"seconds\": 0.0057}\n",
+          "stderr_tail": ""
+        },
+        {
+          "stage": "sitemaps",
+          "cmd": "python3 scripts/build_sitemaps.py",
+          "rc": 0,
+          "wall_s": 0.0382,
+          "max_rss_mib": 13.93,
+          "tree_rss_mib": 12.53,
+          "stdout_tail": "{\"urls_written\": 3090, \"sitemap_files\": 1, \"total_bytes\": 395278, \"changed\": false, \"seconds\": 0.0017}\n",
+          "stderr_tail": ""
+        }
+      ],
+      "note": "includes no-change prepare, Nift no-op, search and sitemap regeneration"
+    },
+    "content_edit": {
+      "cmd": "/root/bin/nift-4.24.0 build",
+      "rc": 0,
+      "wall_s": 0.0849,
+      "max_rss_mib": 11.79,
+      "tree_rss_mib": 13.54,
+      "stdout_tail": "built drivers/max-verstappen/\n    \u21b3 dependency changed: generated/ctx/drivers__max-verstappen__.json\n\ud83d\udce6 1 file rebuilt successfully\ntime taken: 0.074973 seconds\n",
+      "stderr_tail": ""
+    },
+    "content_edit_output_contains_marker": true,
+    "component_edit": {
+      "cmd": "/root/bin/nift-4.24.0 build",
+      "rc": 0,
+      "wall_s": 0.0807,
+      "max_rss_mib": 11.12,
+      "tree_rss_mib": 12.93,
+      "stdout_tail": "\u2713 3090 tracked files are up to date\ntime taken: 0.068032 seconds\n",
+      "stderr_tail": ""
+    },
+    "template_edit": {
+      "cmd": "/root/bin/nift-4.24.0 build",
+      "rc": 0,
+      "wall_s": 3.4534,
+      "max_rss_mib": 26.43,
+      "tree_rss_mib": 28.37,
+      "stdout_tail": "rebuild causes:\n  \u21b3 dependency changed: templates/page.html \u2192 3090 files\naffected files: /, seasons/, standings/, seasons/1950/, standings/1950/  +3085 more\n\ud83d\udce6 3090 files rebuilt successfully\ntime taken: 3.444115 seconds\n",
+      "stderr_tail": ""
+    },
+    "targeted": {
+      "repeats": 20,
+      "ok": true,
+      "wall_median_s": 0.0256,
+      "wall_min_s": 0.0254,
+      "wall_max_s": 0.0262,
+      "tree_rss_median_mib": 12.86,
+      "tree_rss_max_mib": 13.02,
+      "max_rss_median_mib": 11.12,
+      "samples": [
+        {
+          "wall_s": 0.0258,
+          "tree_rss_mib": 12.81,
+          "max_rss_mib": 11.13,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0258,
+          "tree_rss_mib": 12.87,
+          "max_rss_mib": 11.12,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0256,
+          "tree_rss_mib": 13.02,
+          "max_rss_mib": 11.25,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.026,
+          "tree_rss_mib": 12.9,
+          "max_rss_mib": 11.25,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0261,
+          "tree_rss_mib": 12.87,
+          "max_rss_mib": 11.25,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0262,
+          "tree_rss_mib": 12.99,
+          "max_rss_mib": 11.25,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0254,
+          "tree_rss_mib": 13.01,
+          "max_rss_mib": 11.12,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0261,
+          "tree_rss_mib": 12.84,
+          "max_rss_mib": 11.12,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0255,
+          "tree_rss_mib": 12.79,
+          "max_rss_mib": 11.0,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.026,
+          "tree_rss_mib": 12.91,
+          "max_rss_mib": 11.12,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0255,
+          "tree_rss_mib": 12.86,
+          "max_rss_mib": 11.12,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0255,
+          "tree_rss_mib": 13.01,
+          "max_rss_mib": 11.12,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0256,
+          "tree_rss_mib": 12.79,
+          "max_rss_mib": 11.0,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0255,
+          "tree_rss_mib": 12.78,
+          "max_rss_mib": 11.0,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0256,
+          "tree_rss_mib": 12.94,
+          "max_rss_mib": 11.25,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0256,
+          "tree_rss_mib": 12.84,
+          "max_rss_mib": 11.12,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0254,
+          "tree_rss_mib": 12.79,
+          "max_rss_mib": 11.0,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0255,
+          "tree_rss_mib": 13.02,
+          "max_rss_mib": 11.25,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0255,
+          "tree_rss_mib": 12.8,
+          "max_rss_mib": 11.0,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0256,
+          "tree_rss_mib": 12.8,
+          "max_rss_mib": 11.0,
+          "rc": 0
+        }
+      ],
+      "last": {
+        "cmd": "/root/bin/nift-4.24.0 build drivers/max-verstappen/",
+        "rc": 0,
+        "wall_s": 0.0256,
+        "max_rss_mib": 11.0,
+        "tree_rss_mib": 12.8,
+        "stdout_tail": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.013851 seconds\n",
+        "stderr_tail": ""
+      }
+    },
+    "add_page": {
+      "cmd": "/root/bin/nift-4.24.0 build",
+      "rc": 0,
+      "wall_s": 0.121,
+      "max_rss_mib": 16.19,
+      "tree_rss_mib": 17.89,
+      "stdout_tail": "built bench-temp/\n    \u21b3 generated output is missing\n    \u21b3 page build metadata is missing\n\ud83d\udce6 1 file rebuilt successfully\ntime taken: 0.107434 seconds\n",
+      "stderr_tail": ""
+    },
+    "add_page_output_exists": true,
+    "remove_page": {
+      "cmd": "/root/bin/nift-4.24.0 rm bench-temp/",
+      "rc": 0,
+      "wall_s": 0.0401,
+      "max_rss_mib": 8.5,
+      "tree_rss_mib": 10.11,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    },
+    "remove_page_output_exists": false,
+    "batch_changes": {
+      "cmd": "/root/bin/nift-4.24.0 build",
+      "rc": 0,
+      "wall_s": 0.1126,
+      "max_rss_mib": 14.68,
+      "tree_rss_mib": 16.67,
+      "stdout_tail": "rated/ctx/drivers__kimi-antonelli__.json \u2192 1 file\n  \u21b3 dependency changed: generated/ctx/drivers__lando-norris__.json \u2192 1 file\n  \u21b3 dependency changed: generated/ctx/drivers__lewis-hamilton__.json \u2192 1 file\n  \u21b3 dependency changed: generated/ctx/drivers__max-verstappen__.json \u2192 1 file\n  \u21b3 dependency changed: generated/ctx/drivers__michael-schumacher__.json \u2192 1 file\n  \u21b3 dependency changed: generated/ctx/drivers__nico-hulkenberg__.json \u2192 1 file\n  \u21b3 dependency changed: generated/ctx/drivers__oscar-piastri__.json \u2192 1 file\n  \u21b3 dependency changed: generated/ctx/drivers__pierre-gasly__.json \u2192 1 file\n  \u21b3 dependency changed: generated/ctx/drivers__romain-grosjean__.json \u2192 1 file\n  \u21b3 dependency changed: generated/ctx/drivers__sebastian-vettel__.json \u2192 1 file\n  \u21b3 dependency changed: generated/ctx/drivers__sergio-perez__.json \u2192 1 file\n  \u21b3 dependency changed: generated/ctx/drivers__valtteri-bottas__.json \u2192 1 file\n  \u21b3 dependency changed: generated/ctx/races__2026-23-abu-dhabi__.json \u2192 1 file\naffected files: drivers/ayrton-senna/, drivers/carlos-sainz-jr/, drivers/charles-leclerc/, drivers/daniel-ricciardo/, drivers/esteban-ocon/  +18 more\n\ud83d\udce6 23 files rebuilt successfully\ntime taken: 0.097093 seconds\n",
+      "stderr_tail": ""
+    },
+    "batch_changed_contexts": 24,
+    "output": {
+      "files": 3176,
+      "bytes": 47167768
+    },
+    "verify_run": {
+      "cmd": "python3 scripts/verify.py --out /opt/work/results/f1db-verify-agent.json",
+      "rc": 0,
+      "wall_s": 0.9253,
+      "max_rss_mib": 28.18,
+      "tree_rss_mib": 29.22,
+      "stdout_tail": "{\n  \"ok\": true,\n  \"issues\": [],\n  \"routes\": 3090,\n  \"broken_link_targets\": 0,\n  \"seconds\": 0.873\n}\n",
+      "stderr_tail": ""
+    }
+  }
+}

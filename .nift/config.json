@@ -1,0 +1,17 @@
+{
+  "config": {
+    "content-dir": "content/",
+    "content-ext": ".html",
+    "output-dir": "public/",
+    "output-ext": ".html",
+    "default-template": "templates/template.html",
+    "build-threads": -1,
+    "incremental-mode": "modified",
+    "minify-exts": []
+  },
+  "tasks": {
+    "build": "python3 scripts/build.py --cold",
+    "render": "nift build --all",
+    "verify": "python3 scripts/verify.py"
+  }
+}

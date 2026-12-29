@@ -1,0 +1,12 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$[html_escape(d.title)] · $[html_escape(site.name)]</title>
+<meta name="description" content="$[attr_escape(d.description)]">
+<link rel="canonical" href="$[site.base_url]$[d.path]">
+<meta name="theme-color" content="#0b0b0d">
+<meta property="og:title" content="$[attr_escape(d.title)] · $[attr_escape(site.name)]">
+<meta property="og:description" content="$[attr_escape(d.description)]">
+<meta property="og:type" content="website">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/catalogue.css">
+@if(d.jsonld){<script type="application/ld+json">$[d.jsonld]</script>}

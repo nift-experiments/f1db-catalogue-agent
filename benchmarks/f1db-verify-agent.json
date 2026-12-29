@@ -1,0 +1,41 @@
+{
+  "ok": true,
+  "issues": [],
+  "routes": 3090,
+  "html_files": 3090,
+  "missing": 0,
+  "extra": 0,
+  "ctx_missing": 0,
+  "links_checked": 3171,
+  "broken_link_targets": 0,
+  "broken_links": {},
+  "no_h1": 0,
+  "no_desc": 0,
+  "no_title": 0,
+  "no_lang": 0,
+  "bad_jsonld": 0,
+  "search_entries": 3000,
+  "sitemap_urls": 3090,
+  "dir_counts": {
+    "seasons": 77,
+    "standings": 77,
+    "drivers": 921,
+    "constructors": 187,
+    "circuits": 78,
+    "grands_prix": 54,
+    "engines": 424,
+    "engine_manufacturers": 78,
+    "tyre_manufacturers": 9
+  },
+  "spot_checks": {
+    "driver_page_max": true,
+    "constructor_page_ferrari": true,
+    "circuit_page_monaco": true,
+    "season_2026": true,
+    "race_2026_abu_dhabi": true,
+    "search_page": true
+  },
+  "output_bytes": 47167744,
+  "seconds": 0.81,
+  "mode": "agent"
+}
