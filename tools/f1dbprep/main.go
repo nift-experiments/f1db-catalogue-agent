@@ -14,6 +14,8 @@ import (
 	json "github.com/bytedance/sonic"
 	"os"
 	"path/filepath"
+	"runtime"
+	"runtime/debug"
 	"sort"
 	"strconv"
 	"strings"
@@ -23,6 +25,10 @@ import (
 )
 
 var fastJSON = json.Config{SortMapKeys: true, NoValidateJSONMarshaler: true, NoValidateJSONSkip: true}.Froze()
+
+var fastUnsorted = json.ConfigFastest
+
+var marshalAPI = fastJSON
 
 type Driver struct {
 	ID                       string  `json:"id"`
@@ -494,6 +500,476 @@ type Race struct {
 	DriverOfTheDayResults       []DriverOfTheDay      `json:"driverOfTheDayResults"`
 	DriverStandings             []DriverStanding      `json:"driverStandings"`
 	ConstructorStandings        []ConstructorStanding `json:"constructorStandings"`
+}
+
+var dataKeys = []string{"drivers", "constructors", "chassis", "engineManufacturers", "engines", "tyreManufacturers", "entrants", "circuits", "grandsPrix", "seasons", "races", "continents", "countries"}
+
+func fastSplitTopLevel(raw []byte) (map[string][]byte, bool) {
+	type kp struct {
+		key      string
+		keyStart int
+		valStart int
+	}
+	positions := make([]kp, 0, len(dataKeys))
+	cursor := 0
+	for _, k := range dataKeys {
+		pat := []byte(`"` + k + `":`)
+		idx := bytes.Index(raw[cursor:], pat)
+		if idx < 0 {
+			return nil, false
+		}
+		ks := cursor + idx
+		vs := ks + len(pat)
+		positions = append(positions, kp{k, ks, vs})
+		cursor = vs
+	}
+	out := make(map[string][]byte, len(positions))
+	lastBrace := bytes.LastIndexByte(raw, '}')
+	if lastBrace < 0 {
+		return nil, false
+	}
+	for i, p := range positions {
+		start := p.valStart
+		var end int
+		if i+1 < len(positions) {
+			end = positions[i+1].keyStart
+			// remove separating comma and trailing whitespace before next key
+			j := end - 1
+			for j >= start && (raw[j] == ' ' || raw[j] == '\n' || raw[j] == '\r' || raw[j] == '\t') {
+				j--
+			}
+			if j >= start && raw[j] == ',' {
+				j--
+			}
+			end = j + 1
+		} else {
+			end = lastBrace
+		}
+		for start < end && (raw[start] == ' ' || raw[start] == '\n' || raw[start] == '\r' || raw[start] == '\t') {
+			start++
+		}
+		for end > start && (raw[end-1] == ' ' || raw[end-1] == '\n' || raw[end-1] == '\r' || raw[end-1] == '\t') {
+			end--
+		}
+		if end <= start || raw[start] != '[' || raw[end-1] != ']' {
+			return nil, false
+		}
+		out[p.key] = raw[start:end]
+	}
+	return out, true
+}
+
+func splitTopLevelObject(raw []byte) (map[string][]byte, error) {
+	out := make(map[string][]byte, 16)
+	n := len(raw)
+	i := 0
+	skipWS := func() {
+		for i < n && (raw[i] == ' ' || raw[i] == '\n' || raw[i] == '\r' || raw[i] == '\t') {
+			i++
+		}
+	}
+	skipWS()
+	if i >= n || raw[i] != '{' {
+		return nil, fmt.Errorf("expected top-level object")
+	}
+	i++
+	for {
+		skipWS()
+		if i >= n {
+			return nil, fmt.Errorf("unexpected end of JSON")
+		}
+		if raw[i] == '}' {
+			i++
+			return out, nil
+		}
+		if raw[i] != '"' {
+			return nil, fmt.Errorf("expected key at %d", i)
+		}
+		keyStart := i
+		i++
+		esc := false
+		for i < n {
+			c := raw[i]
+			if esc {
+				esc = false
+			} else if c == '\\' {
+				esc = true
+			} else if c == '"' {
+				i++
+				break
+			}
+			i++
+		}
+		keyEnd := i
+		skipWS()
+		if i >= n || raw[i] != ':' {
+			return nil, fmt.Errorf("expected colon at %d", i)
+		}
+		i++
+		skipWS()
+		start := i
+		depth := 0
+		inStr := false
+		esc = false
+		for i < n {
+			c := raw[i]
+			if inStr {
+				if esc {
+					esc = false
+				} else if c == '\\' {
+					esc = true
+				} else if c == '"' {
+					inStr = false
+				}
+				i++
+				continue
+			}
+			switch c {
+			case '"':
+				inStr = true
+				i++
+			case '{', '[':
+				depth++
+				i++
+			case '}', ']':
+				if depth == 0 {
+					goto valueDone
+				}
+				depth--
+				i++
+				if depth == 0 {
+					goto valueDone
+				}
+			case ',':
+				if depth == 0 {
+					goto valueDone
+				}
+				i++
+			default:
+				i++
+			}
+		}
+	valueDone:
+		if i == start {
+			return nil, fmt.Errorf("empty value")
+		}
+		var key string
+		if err := stdjson.Unmarshal(raw[keyStart:keyEnd], &key); err != nil {
+			return nil, err
+		}
+		out[key] = raw[start:i]
+		skipWS()
+		if i < n && raw[i] == ',' {
+			i++
+			continue
+		}
+		if i < n && raw[i] == '}' {
+			i++
+			return out, nil
+		}
+		return nil, fmt.Errorf("expected comma or end at %d", i)
+	}
+}
+
+func skipJSONString(buf []byte, i int) (int, error) {
+	if i >= len(buf) || buf[i] != '"' {
+		return 0, fmt.Errorf("expected string at %d", i)
+	}
+	i++
+	n := len(buf)
+	for {
+		j := bytes.IndexByte(buf[i:], '"')
+		if j < 0 {
+			return 0, fmt.Errorf("unterminated string")
+		}
+		k := i + j
+		bs := 0
+		for m := k - 1; m >= i && buf[m] == '\\'; m-- {
+			bs++
+		}
+		i = k + 1
+		if bs%2 == 0 {
+			return i, nil
+		}
+		if i >= n {
+			return 0, fmt.Errorf("unterminated string")
+		}
+	}
+}
+
+func decodeArray[T any](buf []byte, parallel bool) ([]T, error) {
+	if !parallel {
+		var out []T
+		if err := fastJSON.UnmarshalFromString(unsafe.String(unsafe.SliceData(buf), len(buf)), &out); err != nil {
+			return nil, err
+		}
+		return out, nil
+	}
+	return decodeArrayStream[T](buf)
+}
+
+func decodeArrayStream[T any](buf []byte) ([]T, error) {
+	n := len(buf)
+	i := 0
+	skipWS := func() {
+		for i < n && (buf[i] == ' ' || buf[i] == '\n' || buf[i] == '\r' || buf[i] == '\t') {
+			i++
+		}
+	}
+	skipWS()
+	if i >= n || buf[i] != '[' {
+		return nil, fmt.Errorf("expected array")
+	}
+	i++
+	skipWS()
+	if i < n && buf[i] == ']' {
+		return []T{}, nil
+	}
+	type chunkJob struct {
+		idx   int
+		first int
+		last  int
+	}
+	type chunkResult struct {
+		idx  int
+		part []T
+		err  error
+	}
+	workers := runtime.NumCPU()
+	if workers < 1 {
+		workers = 1
+	}
+	jobs := make(chan chunkJob, workers*2)
+	results := make(chan chunkResult, workers*4)
+	errCh := make(chan error, 1)
+	go func() {
+		// producer scans element boundaries and emits chunks as soon as they are ready
+		ci := 0
+		chunkFirst := -1
+		chunkLast := -1
+		chunkBytes := 0
+		count := 0
+		flush := func() error {
+			if chunkFirst < 0 {
+				return nil
+			}
+			select {
+			case jobs <- chunkJob{idx: ci, first: chunkFirst, last: chunkLast}:
+				ci++
+				chunkFirst, chunkLast, chunkBytes, count = -1, -1, 0, 0
+				return nil
+			case <-errCh:
+				return fmt.Errorf("stopped")
+			}
+		}
+		for {
+			skipWS()
+			if i >= n {
+				errCh <- fmt.Errorf("unexpected end of array")
+				close(jobs)
+				return
+			}
+			if buf[i] == ']' {
+				if err := flush(); err != nil {
+					close(jobs)
+					return
+				}
+				close(jobs)
+				return
+			}
+			start := i
+			depth := 0
+			for i < n {
+				c := buf[i]
+				if c == '"' {
+					ni, err := skipJSONString(buf, i)
+					if err != nil {
+						errCh <- err
+						close(jobs)
+						return
+					}
+					i = ni
+					continue
+				}
+				switch c {
+				case '{', '[':
+					depth++
+					i++
+				case '}', ']':
+					if depth == 0 {
+						goto elemDone
+					}
+					depth--
+					i++
+					if depth == 0 {
+						goto elemDone
+					}
+				case ',':
+					if depth == 0 {
+						goto elemDone
+					}
+					i++
+				default:
+					i++
+				}
+			}
+		elemDone:
+			if i == start {
+				errCh <- fmt.Errorf("empty array element")
+				close(jobs)
+				return
+			}
+			if chunkFirst < 0 {
+				chunkFirst = start
+			}
+			chunkLast = i
+			chunkBytes += i - start
+			count++
+			skipWS()
+			if i < n && buf[i] == ',' {
+				i++
+			} else if i < n && buf[i] == ']' {
+				if err := flush(); err != nil {
+					close(jobs)
+					return
+				}
+				i++
+				close(jobs)
+				return
+			} else {
+				errCh <- fmt.Errorf("expected comma or end of array")
+				close(jobs)
+				return
+			}
+			if chunkBytes >= 2<<20 || count >= 128 {
+				if err := flush(); err != nil {
+					close(jobs)
+					return
+				}
+			}
+		}
+	}()
+	var wg sync.WaitGroup
+	for w := 0; w < workers; w++ {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			for j := range jobs {
+				body := buf[j.first:j.last]
+				cb := make([]byte, len(body)+2)
+				cb[0] = '['
+				copy(cb[1:], body)
+				cb[len(cb)-1] = ']'
+				var part []T
+				err := fastJSON.UnmarshalFromString(unsafe.String(unsafe.SliceData(cb), len(cb)), &part)
+				results <- chunkResult{idx: j.idx, part: part, err: err}
+			}
+		}()
+	}
+	go func() {
+		wg.Wait()
+		close(results)
+	}()
+	type ordered struct {
+		idx  int
+		part []T
+	}
+	var parts []ordered
+	var firstErr error
+	for r := range results {
+		if r.err != nil && firstErr == nil {
+			firstErr = r.err
+		}
+		if r.err == nil {
+			parts = append(parts, ordered{r.idx, r.part})
+		}
+	}
+	select {
+	case e := <-errCh:
+		if firstErr == nil {
+			firstErr = e
+		}
+	default:
+	}
+	if firstErr != nil {
+		return nil, firstErr
+	}
+	sort.Slice(parts, func(a, b int) bool { return parts[a].idx < parts[b].idx })
+	total := 0
+	for _, p := range parts {
+		total += len(p.part)
+	}
+	out := make([]T, 0, total)
+	for _, p := range parts {
+		out = append(out, p.part...)
+	}
+	return out, nil
+}
+
+func decodeData(raw []byte) (Data, error) {
+	var data Data
+	vals, ok := fastSplitTopLevel(raw)
+	if !ok {
+		var err error
+		vals, err = splitTopLevelObject(raw)
+		if err != nil {
+			return data, err
+		}
+	}
+	if rv, ok := vals["races"]; ok {
+		o, e := decodeArray[Race](rv, true)
+		if e != nil {
+			return data, fmt.Errorf("races: %w", e)
+		}
+		data.Races = o
+	}
+	var wg sync.WaitGroup
+	errs := make(chan error, 16)
+	run := func(key string, fn func([]byte) error) {
+		v, ok := vals[key]
+		if !ok {
+			return
+		}
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			t0 := time.Now()
+			err := fn(v)
+			if os.Getenv("F1DBPREP_PROFILE") == "1" {
+				fmt.Fprintf(os.Stderr, "  decodeKey %s=%s len=%d\n", key, time.Since(t0), len(v))
+			}
+			if err != nil {
+				errs <- fmt.Errorf("%s: %w", key, err)
+			}
+		}()
+	}
+	big := func(v []byte) bool { return false }
+	run("drivers", func(v []byte) error { o, e := decodeArray[Driver](v, big(v)); data.Drivers = o; return e })
+	run("constructors", func(v []byte) error { o, e := decodeArray[Constructor](v, big(v)); data.Constructors = o; return e })
+	run("chassis", func(v []byte) error { o, e := decodeArray[Chassis](v, big(v)); data.Chassis = o; return e })
+	run("engineManufacturers", func(v []byte) error {
+		o, e := decodeArray[EngineManufacturer](v, big(v))
+		data.EngineManufacturers = o
+		return e
+	})
+	run("engines", func(v []byte) error { o, e := decodeArray[Engine](v, big(v)); data.Engines = o; return e })
+	run("tyreManufacturers", func(v []byte) error {
+		o, e := decodeArray[TyreManufacturer](v, big(v))
+		data.TyreManufacturers = o
+		return e
+	})
+	run("entrants", func(v []byte) error { o, e := decodeArray[Entrant](v, big(v)); data.Entrants = o; return e })
+	run("circuits", func(v []byte) error { o, e := decodeArray[Circuit](v, big(v)); data.Circuits = o; return e })
+	run("grandsPrix", func(v []byte) error { o, e := decodeArray[GrandPrix](v, big(v)); data.GrandsPrix = o; return e })
+	run("seasons", func(v []byte) error { o, e := decodeArray[Season](v, big(v)); data.Seasons = o; return e })
+	run("continents", func(v []byte) error { o, e := decodeArray[any](v, false); data.Continents = o; return e })
+	run("countries", func(v []byte) error { o, e := decodeArray[Country](v, false); data.Countries = o; return e })
+	wg.Wait()
+	close(errs)
+	for e := range errs {
+		return data, e
+	}
+	return data, nil
 }
 
 type Data struct {
@@ -1756,6 +2232,10 @@ func orderKey(order int, p *int) int {
 }
 
 func (b *Builder) buildRaces() {
+	b.buildRacesRange(0, len(b.races), true)
+}
+
+func (b *Builder) buildRacesRange(start, end int, addIndex bool) {
 	seasonIndex := make([]any, 0, len(b.seasons))
 	for si := len(b.seasons) - 1; si >= 0; si-- {
 		s := b.seasons[si]
@@ -1767,9 +2247,12 @@ func (b *Builder) buildRaces() {
 		}
 		seasonIndex = append(seasonIndex, map[string]any{"year": s.Year, "url": fmt.Sprintf("/seasons/%d/", s.Year), "races": races})
 	}
-	b.addPage("races", "races/", "Races", fmt.Sprintf("All %d race weekends in the F1DB dataset, grouped by season.", len(b.races)),
-		map[string]any{"seasons": seasonIndex}, "")
-	for _, r := range b.races {
+	if addIndex {
+		b.addPage("races", "races/", "Races", fmt.Sprintf("All %d race weekends in the F1DB dataset, grouped by season.", len(b.races)),
+			map[string]any{"seasons": seasonIndex}, "")
+	}
+	for ri := start; ri < end; ri++ {
+		r := b.races[ri]
 		y, rnd := r.Year, r.Round
 		slug := fmt.Sprintf("%d-%02d-%s", y, rnd, r.GrandPrixID)
 		cid, gid := r.CircuitID, r.GrandPrixID
@@ -2351,7 +2834,7 @@ func emitExtras(root string, entries []byte, routes []string) error {
 }
 
 func mustJSON(v any) []byte {
-	b, err := fastJSON.Marshal(v)
+	b, err := marshalAPI.Marshal(v)
 	if err != nil {
 		panic(err)
 	}
@@ -2371,6 +2854,10 @@ func main() {
 		os.Exit(2)
 	}
 	root, _ := os.Getwd()
+	debug.SetGCPercent(-1)
+	if os.Getenv("F1DBPREP_UNSORTED") == "1" {
+		marshalAPI = fastUnsorted
+	}
 	outPath := *outDir
 	if !filepath.IsAbs(outPath) {
 		outPath = filepath.Join(root, outPath)
@@ -2412,23 +2899,36 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
-	var data Data
+	defer runtime.KeepAlive(raw)
 	tU := time.Now()
-	if err := fastJSON.UnmarshalFromString(unsafe.String(unsafe.SliceData(raw), len(raw)), &data); err != nil {
-		panic(err)
+	data, derr := decodeData(raw)
+	if derr != nil {
+		panic(derr)
 	}
 	tDec := time.Since(tU)
 	b := newBuilder(data, *mode, *release, root)
 	tB := time.Now()
+	pt := func(name string, t time.Time) time.Time {
+		if os.Getenv("F1DBPREP_PROFILE") == "1" {
+			fmt.Fprintf(os.Stderr, "  %s=%s\n", name, time.Since(t))
+		}
+		return time.Now()
+	}
+	tStage := time.Now()
 	b.prepareIndexes()
+	tStage = pt("prepareIndexes", tStage)
 	b.buildLeaderboards()
+	tStage = pt("leaderboards", tStage)
 	b.buildBaseIndexes()
+	tStage = pt("baseIndexes", tStage)
 	b.buildCountsAndHome()
+	tStage = pt("countsHome", tStage)
 	enginePageStart := len(b.pages)
 	b.buildEngines()
 	enginePages := append([]Page(nil), b.pages[enginePageStart:]...)
 	b.pages = b.pages[:enginePageStart]
-	mk := func(fn func(*Builder)) *Builder {
+	tStage = pt("engines", tStage)
+	clone := func() *Builder {
 		sub := *b
 		sub.pages = nil
 		sub.entries = nil
@@ -2438,26 +2938,54 @@ func main() {
 		sub.gpRows = nil
 		sub.emRows = nil
 		sub.tmRows = nil
-		fn(&sub)
 		return &sub
 	}
-	fns := []func(*Builder){(*Builder).buildSeasons, (*Builder).buildDrivers, (*Builder).buildConstructors,
-		(*Builder).buildCircuits, (*Builder).buildGrandsPrix, (*Builder).buildRaces, (*Builder).buildManufacturers}
-	branches := make([]*Builder, len(fns))
+	preFns := []func(*Builder){(*Builder).buildSeasons, (*Builder).buildDrivers, (*Builder).buildConstructors,
+		(*Builder).buildCircuits, (*Builder).buildGrandsPrix}
+	preBranches := make([]*Builder, len(preFns))
+	raceWorkers := runtime.NumCPU()
+	if raceWorkers > 8 {
+		raceWorkers = 8
+	}
+	if raceWorkers > len(b.races) {
+		raceWorkers = len(b.races)
+	}
+	if raceWorkers < 1 {
+		raceWorkers = 1
+	}
+	raceBranches := make([]*Builder, raceWorkers)
+	var manBranch *Builder
 	var bwg sync.WaitGroup
-	for i, fn := range fns {
+	for i, fn := range preFns {
 		bwg.Add(1)
 		go func(i int, fn func(*Builder)) {
 			defer bwg.Done()
-			branches[i] = mk(fn)
+			sub := clone()
+			fn(sub)
+			preBranches[i] = sub
 		}(i, fn)
 	}
+	for ci := 0; ci < raceWorkers; ci++ {
+		lo := ci * len(b.races) / raceWorkers
+		hi := (ci + 1) * len(b.races) / raceWorkers
+		bwg.Add(1)
+		go func(ci, lo, hi int) {
+			defer bwg.Done()
+			sub := clone()
+			sub.buildRacesRange(lo, hi, ci == 0)
+			raceBranches[ci] = sub
+		}(ci, lo, hi)
+	}
+	bwg.Add(1)
+	go func() {
+		defer bwg.Done()
+		sub := clone()
+		sub.buildManufacturers()
+		manBranch = sub
+	}()
 	bwg.Wait()
-	for i, sub := range branches {
-		if i == len(branches)-1 {
-			b.pages = append(b.pages, enginePages...)
-		}
-		b.pages = append(b.pages, sub.pages...)
+	tStage = pt("parallelBuilders", tStage)
+	mergeRows := func(sub *Builder) {
 		if sub.driverRows != nil {
 			b.driverRows = sub.driverRows
 		}
@@ -2477,7 +3005,18 @@ func main() {
 			b.tmRows = sub.tmRows
 		}
 	}
+	for _, sub := range preBranches {
+		b.pages = append(b.pages, sub.pages...)
+		mergeRows(sub)
+	}
+	for _, sub := range raceBranches {
+		b.pages = append(b.pages, sub.pages...)
+	}
+	b.pages = append(b.pages, enginePages...)
+	b.pages = append(b.pages, manBranch.pages...)
+	mergeRows(manBranch)
 	b.buildRecordsSearch()
+	tStage = pt("recordsSearch", tStage)
 	tBuild := time.Since(tB)
 
 	// active nav computed against stable site nav list
@@ -2499,6 +3038,7 @@ func main() {
 		}
 		b.pages[i].Rich["active_nav"] = active
 	}
+	tStage = pt("activeNav", tStage)
 
 	ctxDir := filepath.Join(outPath, "ctx")
 	if err := os.MkdirAll(ctxDir, 0o755); err != nil {
@@ -2535,6 +3075,11 @@ func main() {
 	if *staging {
 		workers = 4
 	}
+	if ws := os.Getenv("F1DBPREP_WRITE_WORKERS"); ws != "" {
+		if n, err := strconv.Atoi(ws); err == nil && n > 0 {
+			workers = n
+		}
+	}
 	var wg sync.WaitGroup
 	for w := 0; w < workers; w++ {
 		wg.Add(1)
@@ -2547,6 +3092,10 @@ func main() {
 					d = compactContext(j.p.Kind, d)
 				}
 				data := mustJSON(d)
+				if os.Getenv("F1DBPREP_SKIP_WRITE") == "1" {
+					results <- result{true, false, nil}
+					continue
+				}
 				ctxChanged, err := writeIfChangedFast(filepath.Join(ctxDir, j.ctxName), data)
 				if err != nil {
 					results <- result{err: err}
@@ -2623,6 +3172,7 @@ func main() {
 			}
 		}
 	}
+	tStage = pt("finalWrites", tStage)
 	if os.Getenv("F1DBPREP_PROFILE") == "1" {
 		fmt.Fprintf(os.Stderr, "decode=%s build=%s total=%s\n", tDec, tBuild, time.Since(start))
 	}
