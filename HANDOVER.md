@@ -320,10 +320,12 @@ Prefer documented Nift behaviour and the existing project structure over guessin
 
 ## Current project handover — f1db-catalogue (agent-optimised)
 
-- Status: implementation and verification complete; benchmark/publication campaign in progress (2026-12-30).
+- Status: complete engineering migration, Linode benchmarks, verification and Nift Labs report publication (2026-12-29/30).
 - Upstream pinned at `1d456ade96225c8b2a104e5c026169a2ffbee0a2` from https://github.com/f1db/f1db.
 - Nift v4.24.0 binary SHA-256 `43f8c7767b05923360f1ea9abf7c6754eb75179188ad608fa379af79aa637b92`.
 - Architecture: Original historical Formula One catalogue with compact normalised per-page records, a single shared template, lean asset publication and granular per-page contexts.
 - Reproduction: see `README.md` and `docs/`.
 - Verification: run `python3 scripts/verify.py` after building. Browser/fixture checks and benchmark receipts live in the campaign evidence.
 - Do not compare dynamic server-rendered upstream routes with pre-generated Nift routes without qualification.
+- Final benchmark summary: Experiment C agent: 3,090 routes; complete cold 6.21 s; Nift full render 3.31 s; output 47.2 MB vs 59.9 MB faithful; incremental race-weekend Nift 0.35 s; exact restoration; report https://lab.nift.dev/sites/f1db/.
+- Infrastructure: single shared Linode g8-dedicated-16-4 3.765 h, estimated $0.79 total; instance deleted and no campaign resources remain. Raw evidence: benchmarks/ and verification/.
