@@ -3,11 +3,15 @@
   "scenarios": [
     {
       "name": "missing page output",
+      "expected_issue": [
+        "missing output pages"
+      ],
       "detected": true,
       "issues": [
-        "missing output pages: 1",
-        "broken internal links: 1 targets",
-        "spot check failed: driver_page_max"
+        "dir counts: 1 issue(s) [directory counts {'seasons': 77, 'standings': 77, 'drivers': 920, 'constructors': 187, 'circuits': 78, 'grands_prix': 54, 'engines': 424, 'engine_manufacturers': 78, 'tyre_manufacturers': 9} != expected {'seasons': 77, 'standings': 77, 'drivers': 921, 'constructors': 187, 'circuits': 78, 'grands_prix': 54, 'engines': 424, 'engine_manufacturers': 78, 'tyre_manufacturers': 9}]",
+        "links: 1 issue(s) [broken internal link/fragment /drivers/max-verstappen/ (from /)]",
+        "missing output pages: 1 issue(s) [1 missing e.g. public/drivers/max-verstappen/index.html]",
+        "spot checks: 1 issue(s) [spot check failed: driver_page_max]"
       ],
       "restored_exactly": true,
       "baseline_ok_after": true,
@@ -15,44 +19,150 @@
     },
     {
       "name": "broken internal link",
+      "expected_issue": [
+        "links"
+      ],
       "detected": true,
       "issues": [
-        "broken internal links: 1 targets"
+        "links: 1 issue(s) [broken internal link/fragment /missing-seasons/ (from /)]"
       ],
       "restored_exactly": true,
       "baseline_ok_after": true,
       "ok": true
     },
     {
-      "name": "search index count mismatch",
+      "name": "broken internal link fragment",
+      "expected_issue": [
+        "links"
+      ],
       "detected": true,
       "issues": [
-        "search index entry mismatch 2999 != 3000"
+        "links: 1 issue(s) [broken internal link/fragment /#missing-fragment (from /)]"
       ],
       "restored_exactly": true,
       "baseline_ok_after": true,
       "ok": true
     },
     {
-      "name": "sitemap URL count mismatch",
+      "name": "race result time corruption",
+      "expected_issue": [
+        "html content"
+      ],
       "detected": true,
       "issues": [
-        "sitemap URL count mismatch 3089 != 3090"
+        "html content: 1 issue(s) [/races/2026-23-abu-dhabi/: race results row 0: time expected 1:27:36.635 got 1:27:36.999]"
       ],
       "restored_exactly": true,
       "baseline_ok_after": true,
       "ok": true
     },
     {
-      "name": "content spot-check mismatch",
+      "name": "driver standings points corruption",
+      "expected_issue": [
+        "html content"
+      ],
       "detected": true,
       "issues": [
-        "spot check failed: driver_page_max"
+        "html content: 1 issue(s) [/standings/2026/: standings driver row 0: points expected 442 got 441]"
+      ],
+      "restored_exactly": true,
+      "baseline_ok_after": true,
+      "ok": true
+    },
+    {
+      "name": "constructor standings points corruption",
+      "expected_issue": [
+        "html content"
+      ],
+      "detected": true,
+      "issues": [
+        "html content: 1 issue(s) [/standings/2026/: standings constructor row 0: points expected 736 got 735]"
+      ],
+      "restored_exactly": true,
+      "baseline_ok_after": true,
+      "ok": true
+    },
+    {
+      "name": "qualifying lap time corruption",
+      "expected_issue": [
+        "html content"
+      ],
+      "detected": true,
+      "issues": [
+        "html content: 1 issue(s) [/races/2026-23-abu-dhabi/: race qualifying row 0: q1 expected 1:24.544 got 1:24.999]"
+      ],
+      "restored_exactly": true,
+      "baseline_ok_after": true,
+      "ok": true
+    },
+    {
+      "name": "historical winner relationship corruption",
+      "expected_issue": [
+        "html content"
+      ],
+      "detected": true,
+      "issues": [
+        "html content: 1 issue(s) [/drivers/max-verstappen/: driver wins row 75: race link]"
+      ],
+      "restored_exactly": true,
+      "baseline_ok_after": true,
+      "ok": true
+    },
+    {
+      "name": "search entry corruption",
+      "expected_issue": [
+        "search"
+      ],
+      "detected": true,
+      "issues": [
+        "search: 3 issue(s) [search index differs from source: search[878].subtitle: expected 'Netherlands \u00b7 4 titles \u00b7 76 wins' got 'Netherlands \u00b7 0 titles \u00b7 0 wins']"
+      ],
+      "restored_exactly": true,
+      "baseline_ok_after": true,
+      "ok": true
+    },
+    {
+      "name": "sitemap entry corruption",
+      "expected_issue": [
+        "sitemap"
+      ],
+      "detected": true,
+      "issues": [
+        "sitemap: 2 issue(s) [sitemap missing 1 routes e.g. /drivers/max-verstappen/]"
+      ],
+      "restored_exactly": true,
+      "baseline_ok_after": true,
+      "ok": true
+    },
+    {
+      "name": "missing generated context",
+      "expected_issue": [
+        "missing contexts"
+      ],
+      "detected": true,
+      "issues": [
+        "missing contexts: 1 issue(s) [1 contexts missing e.g. drivers__max-verstappen__.json]"
+      ],
+      "restored_exactly": true,
+      "baseline_ok_after": true,
+      "ok": true
+    },
+    {
+      "name": "context race result corruption",
+      "expected_issue": [
+        "context data"
+      ],
+      "detected": true,
+      "issues": [
+        "context data: 1 issue(s) [/races/2026-23-abu-dhabi/: ctx.results[0].time: expected '1:27:36.635' got '1:27:36.999']"
       ],
       "restored_exactly": true,
       "baseline_ok_after": true,
       "ok": true
     }
   ],
-  "failures": []
+  "failures": [],
+  "seconds": 108.971,
+  "baseline_ok": true,
+  "final_baseline_ok": true
 }

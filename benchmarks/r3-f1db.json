@@ -1,0 +1,962 @@
+{
+  "campaign": "Operation 1.80 Round Three",
+  "experiment": "f1db-catalogue",
+  "host": {
+    "name": "f1r3",
+    "plan": "g8-dedicated-32-8",
+    "vcpus": 8,
+    "memory_gib": 32,
+    "region": "us-sea"
+  },
+  "nift": "4.24.0",
+  "dataset": "/data/f1db/v2026.23.0/f1db.json",
+  "timestamp": "2026-12-29T22:05:00Z",
+  "faithful": {
+    "complete_cold": {
+      "median": 0.9876,
+      "min": 0.9683,
+      "max": 0.9998,
+      "under_1s": 5,
+      "repeats": 5,
+      "runs": [
+        0.9876,
+        0.9683,
+        0.9998,
+        0.9945,
+        0.987
+      ]
+    },
+    "prepare": {
+      "median": 0.5427,
+      "min": 0.5379,
+      "max": 0.5466,
+      "under_1s": 5,
+      "repeats": 5,
+      "runs": [
+        0.5466,
+        0.5389,
+        0.5427,
+        0.5446,
+        0.5379
+      ]
+    },
+    "nift_full": {
+      "median": 0.4491,
+      "min": 0.4294,
+      "max": 0.4571,
+      "under_1s": 5,
+      "repeats": 5,
+      "runs": [
+        0.441,
+        0.4294,
+        0.4571,
+        0.4499,
+        0.4491
+      ]
+    },
+    "peak_max_rss_mib": 583.85,
+    "samples": [
+      {
+        "ok": true,
+        "wall_total_s": 0.9876,
+        "peak_max_rss_mib": 583.85,
+        "peak_tree_rss_mib": 583.85,
+        "stages": [
+          {
+            "cmd": [
+              "/opt/work/repos/f1db-catalogue/bin/f1dbprep",
+              "--data",
+              "/data/f1db/v2026.23.0/f1db.json",
+              "--mode",
+              "faithful"
+            ],
+            "rc": 0,
+            "wall_s": 0.5466,
+            "time_elapsed": "mm:ss or m:ss): 0:00.54",
+            "max_rss_mib": 583.85,
+            "tree_rss_mib": 583.85,
+            "stdout_tail": "{\"mode\":\"faithful\",\"release\":\"v2026.23.0\",\"pages\":3090,\"entries\":3000,\"changed\":{\"ctx\":3090,\"content\":0,\"meta\":5},\"seconds\":0.498}\n",
+            "stderr_tail": "",
+            "stage": "prepare"
+          },
+          {
+            "cmd": [
+              "/root/bin/nift-4.24.0",
+              "build",
+              "--all"
+            ],
+            "rc": 0,
+            "wall_s": 0.441,
+            "time_elapsed": "mm:ss or m:ss): 0:00.43",
+            "max_rss_mib": 27.24,
+            "tree_rss_mib": 27.24,
+            "stdout_tail": "\ud83d\udce6 3090 files built successfully\ntime taken: 0.436189 seconds\n",
+            "stderr_tail": "",
+            "stage": "nift"
+          }
+        ]
+      },
+      {
+        "ok": true,
+        "wall_total_s": 0.9683,
+        "peak_max_rss_mib": 583.09,
+        "peak_tree_rss_mib": 583.09,
+        "stages": [
+          {
+            "cmd": [
+              "/opt/work/repos/f1db-catalogue/bin/f1dbprep",
+              "--data",
+              "/data/f1db/v2026.23.0/f1db.json",
+              "--mode",
+              "faithful"
+            ],
+            "rc": 0,
+            "wall_s": 0.5389,
+            "time_elapsed": "mm:ss or m:ss): 0:00.53",
+            "max_rss_mib": 583.09,
+            "tree_rss_mib": 583.09,
+            "stdout_tail": "{\"mode\":\"faithful\",\"release\":\"v2026.23.0\",\"pages\":3090,\"entries\":3000,\"changed\":{\"ctx\":3090,\"content\":0,\"meta\":5},\"seconds\":0.491}\n",
+            "stderr_tail": "",
+            "stage": "prepare"
+          },
+          {
+            "cmd": [
+              "/root/bin/nift-4.24.0",
+              "build",
+              "--all"
+            ],
+            "rc": 0,
+            "wall_s": 0.4294,
+            "time_elapsed": "mm:ss or m:ss): 0:00.42",
+            "max_rss_mib": 27.72,
+            "tree_rss_mib": 27.72,
+            "stdout_tail": "\ud83d\udce6 3090 files built successfully\ntime taken: 0.424134 seconds\n",
+            "stderr_tail": "",
+            "stage": "nift"
+          }
+        ]
+      },
+      {
+        "ok": true,
+        "wall_total_s": 0.9998,
+        "peak_max_rss_mib": 583.12,
+        "peak_tree_rss_mib": 583.12,
+        "stages": [
+          {
+            "cmd": [
+              "/opt/work/repos/f1db-catalogue/bin/f1dbprep",
+              "--data",
+              "/data/f1db/v2026.23.0/f1db.json",
+              "--mode",
+              "faithful"
+            ],
+            "rc": 0,
+            "wall_s": 0.5427,
+            "time_elapsed": "mm:ss or m:ss): 0:00.54",
+            "max_rss_mib": 583.12,
+            "tree_rss_mib": 583.12,
+            "stdout_tail": "{\"mode\":\"faithful\",\"release\":\"v2026.23.0\",\"pages\":3090,\"entries\":3000,\"changed\":{\"ctx\":3090,\"content\":0,\"meta\":5},\"seconds\":0.497}\n",
+            "stderr_tail": "",
+            "stage": "prepare"
+          },
+          {
+            "cmd": [
+              "/root/bin/nift-4.24.0",
+              "build",
+              "--all"
+            ],
+            "rc": 0,
+            "wall_s": 0.4571,
+            "time_elapsed": "mm:ss or m:ss): 0:00.45",
+            "max_rss_mib": 28.2,
+            "tree_rss_mib": 28.2,
+            "stdout_tail": "\ud83d\udce6 3090 files built successfully\ntime taken: 0.452208 seconds\n",
+            "stderr_tail": "",
+            "stage": "nift"
+          }
+        ]
+      },
+      {
+        "ok": true,
+        "wall_total_s": 0.9945,
+        "peak_max_rss_mib": 583.1,
+        "peak_tree_rss_mib": 583.1,
+        "stages": [
+          {
+            "cmd": [
+              "/opt/work/repos/f1db-catalogue/bin/f1dbprep",
+              "--data",
+              "/data/f1db/v2026.23.0/f1db.json",
+              "--mode",
+              "faithful"
+            ],
+            "rc": 0,
+            "wall_s": 0.5446,
+            "time_elapsed": "mm:ss or m:ss): 0:00.54",
+            "max_rss_mib": 583.1,
+            "tree_rss_mib": 583.1,
+            "stdout_tail": "{\"mode\":\"faithful\",\"release\":\"v2026.23.0\",\"pages\":3090,\"entries\":3000,\"changed\":{\"ctx\":3090,\"content\":0,\"meta\":5},\"seconds\":0.497}\n",
+            "stderr_tail": "",
+            "stage": "prepare"
+          },
+          {
+            "cmd": [
+              "/root/bin/nift-4.24.0",
+              "build",
+              "--all"
+            ],
+            "rc": 0,
+            "wall_s": 0.4499,
+            "time_elapsed": "mm:ss or m:ss): 0:00.44",
+            "max_rss_mib": 25.92,
+            "tree_rss_mib": 25.92,
+            "stdout_tail": "\ud83d\udce6 3090 files built successfully\ntime taken: 0.445222 seconds\n",
+            "stderr_tail": "",
+            "stage": "nift"
+          }
+        ]
+      },
+      {
+        "ok": true,
+        "wall_total_s": 0.987,
+        "peak_max_rss_mib": 583.38,
+        "peak_tree_rss_mib": 583.38,
+        "stages": [
+          {
+            "cmd": [
+              "/opt/work/repos/f1db-catalogue/bin/f1dbprep",
+              "--data",
+              "/data/f1db/v2026.23.0/f1db.json",
+              "--mode",
+              "faithful"
+            ],
+            "rc": 0,
+            "wall_s": 0.5379,
+            "time_elapsed": "mm:ss or m:ss): 0:00.53",
+            "max_rss_mib": 583.38,
+            "tree_rss_mib": 583.38,
+            "stdout_tail": "{\"mode\":\"faithful\",\"release\":\"v2026.23.0\",\"pages\":3090,\"entries\":3000,\"changed\":{\"ctx\":3090,\"content\":0,\"meta\":5},\"seconds\":0.496}\n",
+            "stderr_tail": "",
+            "stage": "prepare"
+          },
+          {
+            "cmd": [
+              "/root/bin/nift-4.24.0",
+              "build",
+              "--all"
+            ],
+            "rc": 0,
+            "wall_s": 0.4491,
+            "time_elapsed": "mm:ss or m:ss): 0:00.44",
+            "max_rss_mib": 27.95,
+            "tree_rss_mib": 27.95,
+            "stdout_tail": "\ud83d\udce6 3090 files built successfully\ntime taken: 0.444254 seconds\n",
+            "stderr_tail": "",
+            "stage": "nift"
+          }
+        ]
+      }
+    ],
+    "no_change_prepare": {
+      "median": 0.0109,
+      "min": 0.0106,
+      "max": 0.0124,
+      "under_1s": 5,
+      "repeats": 5,
+      "runs": [
+        0.0106,
+        0.0109,
+        0.011,
+        0.0124,
+        0.0106
+      ]
+    },
+    "no_change_nift": {
+      "median": 0.0605,
+      "min": 0.0565,
+      "max": 0.0629,
+      "under_1s": 5,
+      "repeats": 5,
+      "runs": [
+        0.0605,
+        0.0604,
+        0.0565,
+        0.0618,
+        0.0629
+      ]
+    },
+    "no_change_complete": {
+      "median": 0.0713,
+      "min": 0.0675,
+      "max": 0.0742,
+      "under_1s": 5,
+      "repeats": 5,
+      "runs": [
+        0.0711,
+        0.0713,
+        0.0675,
+        0.0742,
+        0.0735
+      ]
+    },
+    "nift_threads": {
+      "1": {
+        "median": 1.8832,
+        "min": 1.8681,
+        "max": 1.8906,
+        "under_1s": 0,
+        "repeats": 3,
+        "runs": [
+          1.8906,
+          1.8681,
+          1.8832
+        ]
+      },
+      "2": {
+        "median": 1.0049,
+        "min": 0.9965,
+        "max": 1.0268,
+        "under_1s": 1,
+        "repeats": 3,
+        "runs": [
+          1.0049,
+          0.9965,
+          1.0268
+        ]
+      },
+      "4": {
+        "median": 0.6454,
+        "min": 0.6056,
+        "max": 0.6577,
+        "under_1s": 3,
+        "repeats": 3,
+        "runs": [
+          0.6056,
+          0.6577,
+          0.6454
+        ]
+      },
+      "8": {
+        "median": 0.4483,
+        "min": 0.4346,
+        "max": 0.4573,
+        "under_1s": 3,
+        "repeats": 3,
+        "runs": [
+          0.4483,
+          0.4573,
+          0.4346
+        ]
+      }
+    },
+    "verify": {
+      "cmd": [
+        "python3",
+        "scripts/verify.py",
+        "--data",
+        "/data/f1db/v2026.23.0/f1db.json",
+        "--out",
+        "/opt/work/results/r3-verify-faithful.json"
+      ],
+      "rc": 0,
+      "wall_s": 15.287
+    },
+    "verify_report": {
+      "ok": true,
+      "issues": [],
+      "issue_details": {},
+      "routes": 3090,
+      "html_files": 3090,
+      "missing": 0,
+      "extra": 0,
+      "ctx_missing": 0,
+      "ctx_extra": 0,
+      "context_pages_checked": 3090,
+      "html_pages_checked": 3090,
+      "source_dataset": "/data/f1db/v2026.23.0/f1db.json",
+      "source_counts": {
+        "seasons": 77,
+        "drivers": 921,
+        "constructors": 187,
+        "chassis": 1153,
+        "engine_manufacturers": 78,
+        "engines": 424,
+        "tyre_manufacturers": 9,
+        "entrants": 830,
+        "circuits": 78,
+        "grands_prix": 54,
+        "races": 1172,
+        "race_results": 27797,
+        "qualifying_results": 27214,
+        "sprint_results": 612,
+        "pit_stops": 22867,
+        "starting_grid_positions": 26034,
+        "fastest_laps": 17343,
+        "driver_standings_entries": 1683,
+        "constructor_standings_entries": 721,
+        "race_driver_standings_entries": 21735,
+        "race_constructor_standings_entries": 10742,
+        "countries": 249,
+        "continents": 7
+      },
+      "kind_counts": {
+        "circuit": 78,
+        "circuits": 1,
+        "constructor": 187,
+        "constructors": 1,
+        "driver": 921,
+        "drivers": 1,
+        "engine": 424,
+        "engine_manufacturer": 78,
+        "engine_manufacturers": 1,
+        "engines": 1,
+        "grand_prix": 54,
+        "grands_prix": 1,
+        "home": 1,
+        "race": 1172,
+        "races": 1,
+        "records": 1,
+        "search": 1,
+        "season": 77,
+        "seasons": 1,
+        "standings": 77,
+        "standings_index": 1,
+        "tyre_manufacturer": 9,
+        "tyre_manufacturers": 1
+      },
+      "source_rows_checked": {
+        "race_results": 27797,
+        "qualifying_results": 27214,
+        "sprint_results": 612,
+        "pit_stops": 22867,
+        "starting_grid_positions": 26034,
+        "fastest_laps": 17343,
+        "standings_rows": 37285,
+        "drivers": 921,
+        "constructors": 187,
+        "circuits": 78,
+        "grands_prix": 54,
+        "seasons": 77,
+        "races": 1172,
+        "engines": 424,
+        "engine_manufacturers": 78,
+        "tyre_manufacturers": 9
+      },
+      "links_checked": 3171,
+      "link_occurrences_checked": 350966,
+      "fragment_checks": 3090,
+      "broken_link_targets": 0,
+      "broken_links": {},
+      "no_h1": 0,
+      "no_desc": 0,
+      "no_title": 0,
+      "no_lang": 0,
+      "bad_jsonld": 0,
+      "search_entries": 3000,
+      "sitemap_urls": 3090,
+      "sitemap_checked": 3090,
+      "dir_counts": {
+        "seasons": 77,
+        "standings": 77,
+        "drivers": 921,
+        "constructors": 187,
+        "circuits": 78,
+        "grands_prix": 54,
+        "engines": 424,
+        "engine_manufacturers": 78,
+        "tyre_manufacturers": 9
+      },
+      "spot_checks": {
+        "driver_page_max": true,
+        "constructor_page_ferrari": true,
+        "circuit_page_monaco": true,
+        "season_2026": true,
+        "race_2026_abu_dhabi": true,
+        "search_page": true
+      },
+      "output_bytes": 59643970,
+      "compare": null,
+      "seconds": 15.287,
+      "mode": "faithful"
+    },
+    "output": {
+      "files": 3173,
+      "html_files": 3090,
+      "bytes": 58805586
+    }
+  },
+  "agent": {
+    "complete_cold": {
+      "median": 0.9995,
+      "min": 0.9828,
+      "max": 1.0113,
+      "under_1s": 3,
+      "repeats": 5,
+      "runs": [
+        1.0056,
+        1.0113,
+        0.9994,
+        0.9995,
+        0.9828
+      ]
+    },
+    "prepare": {
+      "median": 0.5398,
+      "min": 0.5265,
+      "max": 0.553,
+      "under_1s": 5,
+      "repeats": 5,
+      "runs": [
+        0.5398,
+        0.553,
+        0.534,
+        0.5407,
+        0.5265
+      ]
+    },
+    "nift_full": {
+      "median": 0.4588,
+      "min": 0.4563,
+      "max": 0.4658,
+      "under_1s": 5,
+      "repeats": 5,
+      "runs": [
+        0.4658,
+        0.4583,
+        0.4654,
+        0.4588,
+        0.4563
+      ]
+    },
+    "peak_max_rss_mib": 588.11,
+    "samples": [
+      {
+        "ok": true,
+        "wall_total_s": 1.0056,
+        "peak_max_rss_mib": 586.87,
+        "peak_tree_rss_mib": 586.87,
+        "stages": [
+          {
+            "cmd": [
+              "/opt/work/repos/f1db-catalogue-agent/bin/f1dbprep",
+              "--data",
+              "/data/f1db/v2026.23.0/f1db.json",
+              "--mode",
+              "agent"
+            ],
+            "rc": 0,
+            "wall_s": 0.5398,
+            "time_elapsed": "mm:ss or m:ss): 0:00.53",
+            "max_rss_mib": 586.87,
+            "tree_rss_mib": 586.87,
+            "stdout_tail": "{\"mode\":\"agent\",\"release\":\"v2026.23.0\",\"pages\":3090,\"entries\":3000,\"changed\":{\"ctx\":3090,\"content\":0,\"meta\":5},\"seconds\":0.495}\n",
+            "stderr_tail": "",
+            "stage": "prepare"
+          },
+          {
+            "cmd": [
+              "/root/bin/nift-4.24.0",
+              "build",
+              "--all"
+            ],
+            "rc": 0,
+            "wall_s": 0.4658,
+            "time_elapsed": "mm:ss or m:ss): 0:00.46",
+            "max_rss_mib": 29.14,
+            "tree_rss_mib": 29.14,
+            "stdout_tail": "\ud83d\udce6 3090 files built successfully\ntime taken: 0.460914 seconds\n",
+            "stderr_tail": "",
+            "stage": "nift"
+          }
+        ]
+      },
+      {
+        "ok": true,
+        "wall_total_s": 1.0113,
+        "peak_max_rss_mib": 586.91,
+        "peak_tree_rss_mib": 586.91,
+        "stages": [
+          {
+            "cmd": [
+              "/opt/work/repos/f1db-catalogue-agent/bin/f1dbprep",
+              "--data",
+              "/data/f1db/v2026.23.0/f1db.json",
+              "--mode",
+              "agent"
+            ],
+            "rc": 0,
+            "wall_s": 0.553,
+            "time_elapsed": "mm:ss or m:ss): 0:00.55",
+            "max_rss_mib": 586.91,
+            "tree_rss_mib": 586.91,
+            "stdout_tail": "{\"mode\":\"agent\",\"release\":\"v2026.23.0\",\"pages\":3090,\"entries\":3000,\"changed\":{\"ctx\":3090,\"content\":0,\"meta\":5},\"seconds\":0.502}\n",
+            "stderr_tail": "",
+            "stage": "prepare"
+          },
+          {
+            "cmd": [
+              "/root/bin/nift-4.24.0",
+              "build",
+              "--all"
+            ],
+            "rc": 0,
+            "wall_s": 0.4583,
+            "time_elapsed": "mm:ss or m:ss): 0:00.45",
+            "max_rss_mib": 28.25,
+            "tree_rss_mib": 28.25,
+            "stdout_tail": "\ud83d\udce6 3090 files built successfully\ntime taken: 0.453528 seconds\n",
+            "stderr_tail": "",
+            "stage": "nift"
+          }
+        ]
+      },
+      {
+        "ok": true,
+        "wall_total_s": 0.9994,
+        "peak_max_rss_mib": 588.11,
+        "peak_tree_rss_mib": 588.11,
+        "stages": [
+          {
+            "cmd": [
+              "/opt/work/repos/f1db-catalogue-agent/bin/f1dbprep",
+              "--data",
+              "/data/f1db/v2026.23.0/f1db.json",
+              "--mode",
+              "agent"
+            ],
+            "rc": 0,
+            "wall_s": 0.534,
+            "time_elapsed": "mm:ss or m:ss): 0:00.53",
+            "max_rss_mib": 588.11,
+            "tree_rss_mib": 588.11,
+            "stdout_tail": "{\"mode\":\"agent\",\"release\":\"v2026.23.0\",\"pages\":3090,\"entries\":3000,\"changed\":{\"ctx\":3090,\"content\":0,\"meta\":5},\"seconds\":0.490}\n",
+            "stderr_tail": "",
+            "stage": "prepare"
+          },
+          {
+            "cmd": [
+              "/root/bin/nift-4.24.0",
+              "build",
+              "--all"
+            ],
+            "rc": 0,
+            "wall_s": 0.4654,
+            "time_elapsed": "mm:ss or m:ss): 0:00.46",
+            "max_rss_mib": 28.62,
+            "tree_rss_mib": 28.62,
+            "stdout_tail": "\ud83d\udce6 3090 files built successfully\ntime taken: 0.460657 seconds\n",
+            "stderr_tail": "",
+            "stage": "nift"
+          }
+        ]
+      },
+      {
+        "ok": true,
+        "wall_total_s": 0.9995,
+        "peak_max_rss_mib": 587.6,
+        "peak_tree_rss_mib": 587.6,
+        "stages": [
+          {
+            "cmd": [
+              "/opt/work/repos/f1db-catalogue-agent/bin/f1dbprep",
+              "--data",
+              "/data/f1db/v2026.23.0/f1db.json",
+              "--mode",
+              "agent"
+            ],
+            "rc": 0,
+            "wall_s": 0.5407,
+            "time_elapsed": "mm:ss or m:ss): 0:00.53",
+            "max_rss_mib": 587.6,
+            "tree_rss_mib": 587.6,
+            "stdout_tail": "{\"mode\":\"agent\",\"release\":\"v2026.23.0\",\"pages\":3090,\"entries\":3000,\"changed\":{\"ctx\":3090,\"content\":0,\"meta\":5},\"seconds\":0.490}\n",
+            "stderr_tail": "",
+            "stage": "prepare"
+          },
+          {
+            "cmd": [
+              "/root/bin/nift-4.24.0",
+              "build",
+              "--all"
+            ],
+            "rc": 0,
+            "wall_s": 0.4588,
+            "time_elapsed": "mm:ss or m:ss): 0:00.45",
+            "max_rss_mib": 28.93,
+            "tree_rss_mib": 28.93,
+            "stdout_tail": "\ud83d\udce6 3090 files built successfully\ntime taken: 0.453966 seconds\n",
+            "stderr_tail": "",
+            "stage": "nift"
+          }
+        ]
+      },
+      {
+        "ok": true,
+        "wall_total_s": 0.9828,
+        "peak_max_rss_mib": 587.25,
+        "peak_tree_rss_mib": 587.25,
+        "stages": [
+          {
+            "cmd": [
+              "/opt/work/repos/f1db-catalogue-agent/bin/f1dbprep",
+              "--data",
+              "/data/f1db/v2026.23.0/f1db.json",
+              "--mode",
+              "agent"
+            ],
+            "rc": 0,
+            "wall_s": 0.5265,
+            "time_elapsed": "mm:ss or m:ss): 0:00.52",
+            "max_rss_mib": 587.25,
+            "tree_rss_mib": 587.25,
+            "stdout_tail": "{\"mode\":\"agent\",\"release\":\"v2026.23.0\",\"pages\":3090,\"entries\":3000,\"changed\":{\"ctx\":3090,\"content\":0,\"meta\":5},\"seconds\":0.485}\n",
+            "stderr_tail": "",
+            "stage": "prepare"
+          },
+          {
+            "cmd": [
+              "/root/bin/nift-4.24.0",
+              "build",
+              "--all"
+            ],
+            "rc": 0,
+            "wall_s": 0.4563,
+            "time_elapsed": "mm:ss or m:ss): 0:00.45",
+            "max_rss_mib": 28.25,
+            "tree_rss_mib": 28.25,
+            "stdout_tail": "\ud83d\udce6 3090 files built successfully\ntime taken: 0.451354 seconds\n",
+            "stderr_tail": "",
+            "stage": "nift"
+          }
+        ]
+      }
+    ],
+    "no_change_prepare": {
+      "median": 0.0108,
+      "min": 0.0102,
+      "max": 0.011,
+      "under_1s": 5,
+      "repeats": 5,
+      "runs": [
+        0.0109,
+        0.0102,
+        0.011,
+        0.0108,
+        0.0102
+      ]
+    },
+    "no_change_nift": {
+      "median": 0.0598,
+      "min": 0.0574,
+      "max": 0.064,
+      "under_1s": 5,
+      "repeats": 5,
+      "runs": [
+        0.0635,
+        0.064,
+        0.0574,
+        0.0598,
+        0.0585
+      ]
+    },
+    "no_change_complete": {
+      "median": 0.0706,
+      "min": 0.0684,
+      "max": 0.0744,
+      "under_1s": 5,
+      "repeats": 5,
+      "runs": [
+        0.0744,
+        0.0742,
+        0.0684,
+        0.0706,
+        0.0687
+      ]
+    },
+    "nift_threads": {
+      "1": {
+        "median": 1.9321,
+        "min": 1.9299,
+        "max": 1.9332,
+        "under_1s": 0,
+        "repeats": 3,
+        "runs": [
+          1.9332,
+          1.9321,
+          1.9299
+        ]
+      },
+      "2": {
+        "median": 1.0727,
+        "min": 1.0248,
+        "max": 1.3808,
+        "under_1s": 0,
+        "repeats": 3,
+        "runs": [
+          1.0727,
+          1.3808,
+          1.0248
+        ]
+      },
+      "4": {
+        "median": 0.6662,
+        "min": 0.6653,
+        "max": 0.6731,
+        "under_1s": 3,
+        "repeats": 3,
+        "runs": [
+          0.6731,
+          0.6662,
+          0.6653
+        ]
+      },
+      "8": {
+        "median": 0.4572,
+        "min": 0.4557,
+        "max": 0.4588,
+        "under_1s": 3,
+        "repeats": 3,
+        "runs": [
+          0.4588,
+          0.4557,
+          0.4572
+        ]
+      }
+    },
+    "verify": {
+      "cmd": [
+        "python3",
+        "scripts/verify.py",
+        "--data",
+        "/data/f1db/v2026.23.0/f1db.json",
+        "--out",
+        "/opt/work/results/r3-verify-agent.json"
+      ],
+      "rc": 0,
+      "wall_s": 13.026
+    },
+    "verify_report": {
+      "ok": true,
+      "issues": [],
+      "issue_details": {},
+      "routes": 3090,
+      "html_files": 3090,
+      "missing": 0,
+      "extra": 0,
+      "ctx_missing": 0,
+      "ctx_extra": 0,
+      "context_pages_checked": 3090,
+      "html_pages_checked": 3090,
+      "source_dataset": "/data/f1db/v2026.23.0/f1db.json",
+      "source_counts": {
+        "seasons": 77,
+        "drivers": 921,
+        "constructors": 187,
+        "chassis": 1153,
+        "engine_manufacturers": 78,
+        "engines": 424,
+        "tyre_manufacturers": 9,
+        "entrants": 830,
+        "circuits": 78,
+        "grands_prix": 54,
+        "races": 1172,
+        "race_results": 27797,
+        "qualifying_results": 27214,
+        "sprint_results": 612,
+        "pit_stops": 22867,
+        "starting_grid_positions": 26034,
+        "fastest_laps": 17343,
+        "driver_standings_entries": 1683,
+        "constructor_standings_entries": 721,
+        "race_driver_standings_entries": 21735,
+        "race_constructor_standings_entries": 10742,
+        "countries": 249,
+        "continents": 7
+      },
+      "kind_counts": {
+        "circuit": 78,
+        "circuits": 1,
+        "constructor": 187,
+        "constructors": 1,
+        "driver": 921,
+        "drivers": 1,
+        "engine": 424,
+        "engine_manufacturer": 78,
+        "engine_manufacturers": 1,
+        "engines": 1,
+        "grand_prix": 54,
+        "grands_prix": 1,
+        "home": 1,
+        "race": 1172,
+        "races": 1,
+        "records": 1,
+        "search": 1,
+        "season": 77,
+        "seasons": 1,
+        "standings": 77,
+        "standings_index": 1,
+        "tyre_manufacturer": 9,
+        "tyre_manufacturers": 1
+      },
+      "source_rows_checked": {
+        "race_results": 27797,
+        "qualifying_results": 27214,
+        "sprint_results": 612,
+        "pit_stops": 22867,
+        "starting_grid_positions": 26034,
+        "fastest_laps": 17343,
+        "standings_rows": 37285,
+        "drivers": 921,
+        "constructors": 187,
+        "circuits": 78,
+        "grands_prix": 54,
+        "seasons": 77,
+        "races": 1172,
+        "engines": 424,
+        "engine_manufacturers": 78,
+        "tyre_manufacturers": 9
+      },
+      "links_checked": 3171,
+      "link_occurrences_checked": 304042,
+      "fragment_checks": 3090,
+      "broken_link_targets": 0,
+      "broken_links": {},
+      "no_h1": 0,
+      "no_desc": 0,
+      "no_title": 0,
+      "no_lang": 0,
+      "bad_jsonld": 0,
+      "search_entries": 3000,
+      "sitemap_urls": 3090,
+      "sitemap_checked": 3090,
+      "dir_counts": {
+        "seasons": 77,
+        "standings": 77,
+        "drivers": 921,
+        "constructors": 187,
+        "circuits": 78,
+        "grands_prix": 54,
+        "engines": 424,
+        "engine_manufacturers": 78,
+        "tyre_manufacturers": 9
+      },
+      "spot_checks": {
+        "driver_page_max": true,
+        "constructor_page_ferrari": true,
+        "circuit_page_monaco": true,
+        "season_2026": true,
+        "race_2026_abu_dhabi": true,
+        "search_page": true
+      },
+      "output_bytes": 46923973,
+      "compare": null,
+      "seconds": 13.026,
+      "mode": "agent"
+    },
+    "output": {
+      "files": 3173,
+      "html_files": 3090,
+      "bytes": 46085589
+    }
+  }
+}

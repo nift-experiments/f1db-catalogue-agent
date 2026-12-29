@@ -20,10 +20,14 @@ See `MIGRATION.md`, `investigation/BASELINE.md`, `investigation/STATUS.md`, `inv
 go version                     # Go 1.22+ to build the pinned preparation tool
 bash scripts/build_prep.sh     # builds bin/f1dbprep from tools/f1dbprep
 F1DB_JSON=/path/to/f1db.json python3 scripts/build.py --cold --data "$F1DB_JSON"
-python3 scripts/verify.py      # correctness checks
+python3 scripts/verify.py --data "$F1DB_JSON"  # independent source-to-output verification
+python3 scripts/verify.py --data "$F1DB_JSON" --compare ../f1db-catalogue  # optional cross-variant comparison
+python3 scripts/negative_controls.py           # 12 injected-defect scenarios
 ```
 
 Round two uses the compiled Go preparation stage (`tools/f1dbprep`, pinned by `go.mod`/`go.sum`), generated page contexts, `optional-content: true`, and Nift's `vm-strict` template engine. The Python preparation script remains as a reference/fallback.
+
+`scripts/verify.py` independently re-derives counts, rows, standings, relationships, search entries and sitemap membership from the pinned F1DB JSON and verifies all 3,090 contexts and HTML pages, plus exhaustive internal links and fragments. Full row checks are exhaustive (no sampling; local wall time is about 10 s single-repo and about 18 s with cross-variant comparison). `scripts/negative_controls.py` demonstrates 12 deliberate-defect scenarios with exact baseline restoration (about 2 minutes locally); receipts are written to `verification/`.
 
 Measurement boundaries, raw evidence and benchmark results are recorded in `docs/` and in the operation campaign workspace. Do not compare a Nift publication stage against a dynamic Next.js/Sphinx serving stage without noting the difference.
 
